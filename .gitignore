@@ -50,3 +50,9 @@ Thumbs.db
 
 # Exclude files from virtual environment
 .venv/
+
+# Exclude wip folder
+venv/
+
+# Exclude large files
+data/
