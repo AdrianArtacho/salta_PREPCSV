@@ -1,13 +1,24 @@
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
+import easygui
+import os
+
+browse_file = easygui.fileopenbox()
+splitted_path = os.path.splitext(browse_file)
+print(splitted_path[0])
+name_string = os.path.basename(splitted_path[0])
+ext_string = os.path.basename(splitted_path[1])
+print("Name string:", name_string, ext_string) 
+#print(os.path.splitext(browse_file))
 
 #tsv_file='Damian_10000.tsv'  
-tsv_file='DamianSolo_filtered.csv'  
+#source_file='data/DamianSolo_filtered.csv'  
+source_file=browse_file
 scaleValues = True
 transposeDf = True
 
 # reading given tsv file
-csv_table=pd.read_table(tsv_file, header=None,sep=',')
+csv_table=pd.read_table(source_file, header=None,sep=',')
 
 table_size = csv_table.size
 print("The table size is", csv_table.size)
