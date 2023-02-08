@@ -52,7 +52,7 @@ Thumbs.db
 .venv/
 
 # Exclude wip folder
-venv/
+wip/
 
 # Exclude large files
 data/
