@@ -70,7 +70,7 @@ print("The minimum value in the dataframe is:", minValue)
 # CSV_TABLE --> PREP_TABLE
 if scaleValues:
 	print("Scaling values...")
-	scaler = MinMaxScaler(feature_range=[-100.0,100.0])
+	scaler = MinMaxScaler(feature_range=(-100.0,100.0))
 	prep_table = pd.DataFrame(scaler.fit_transform(csv_table), columns=csv_table.columns)
 	#print(prep_table)
 	scale_surname = 's'
