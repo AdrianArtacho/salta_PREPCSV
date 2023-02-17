@@ -66,3 +66,6 @@ __pycache__/*
 # Ignore all the contents of a folder, but keep empy folder structure
 input/*
 !input/.gitkeep
+
+output/*
+!output/.gitkeep
