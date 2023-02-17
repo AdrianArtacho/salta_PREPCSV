@@ -1,29 +1,14 @@
-# README #
+# Pre-Process CSV #
 
-This README would normally document whatever steps are necessary to get your application up and running.
+The MATLAB implementation requires a 'dataframe' with values between -100 and 100 (scaled), with columns representing the frames (transposed). It might also be beneficial to round values to closer intege ro save memory (the latter point might need deep reworkings of the Matlab code to effectively save disk space).
 
-### What is this repository for? ###
+## Usage ##
 
-* Quick summary
-* Version
+* activate virtual environment
+* run main script `preprocess.py`
+
+```python
+    python preprocess.py
+```
+
 * [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
-
-### How do I get set up? ###
-
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
