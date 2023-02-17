@@ -4,6 +4,37 @@ import easygui
 from easygui import *
 import os
 
+
+# DIALOG to choose source file
+browse_file = easygui.fileopenbox()
+splitted_path = os.path.splitext(browse_file)
+print("Absolute path:", splitted_path[0])
+name_string = os.path.basename(splitted_path[0])
+ext_string = os.path.basename(splitted_path[1])
+print("Filename, Extension:", name_string, ext_string) 
+
+# csv_table=pd.read_table(browse_file, header=None, sep=',', low_memory=False)
+# csv_table=pd.read_table(browse_file, header=None, sep=',')
+csv_table=pd.read_table(browse_file, header=0, sep=',', skiprows=1)
+
+#REMOVE HEADER
+# csv_table=csv_table.values
+
+
+table_size = csv_table.size
+print("The table size is", csv_table.size)
+
+# DIALOG would you like to drop first row?
+# Example 1: Use DataFrame.iloc[] to drop first row 
+# csv_table = csv_table.iloc[0:]
+
+# Use DataFrame.drop() function to delete first row
+#csv_table.drop(index=csv_table.index[0], axis=0, inplace=True)
+
+table_size = csv_table.size
+print("The table size (after dropping) is", csv_table.size)
+
+
 # DIALOG to choose: Transpose dataframe?
 import gui_trans
 valueTrans = gui_trans.main('')
@@ -25,22 +56,9 @@ if roundValues == None:
 	roundValues = False	#default value if the dialog is closed prematurely
 print("Round values to neares integer:", roundValues)
 
-# DIALOG to choose source file
-browse_file = easygui.fileopenbox()
-splitted_path = os.path.splitext(browse_file)
-print("Absolute path:", splitted_path[0])
-name_string = os.path.basename(splitted_path[0])
-ext_string = os.path.basename(splitted_path[1])
-print("Filename, Extension:", name_string, ext_string) 
-
-csv_table=pd.read_table(browse_file, header=None,sep=',')
-
-table_size = csv_table.size
-print("The table size is", csv_table.size)
-
-
 # find maximum value of each column without skipping NaN
-maxPerColumn = csv_table.max(skipna=False)
+# maxPerColumn = csv_table.max(skipna=False)
+maxPerColumn = csv_table.max(numeric_only=True)
 maxValue = maxPerColumn.max()
 print("The maximum value in the dataframe is:", maxValue)
 

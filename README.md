@@ -11,4 +11,16 @@ The MATLAB implementation requires a 'dataframe' with values between -100 and 10
     python preprocess.py
 ```
 
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+---
+
+## Log~ ##
+
+### Issue with dtypes ###
+
+Basically this issue:
+
+```shell
+Columns have mixed types. Specify dtype option on import or set low_memory=False
+```
+
+I found the solution [here](https://www.roelpeters.be/solved-dtypewarning-columns-have-mixed-types-specify-dtype-option-on-import-or-set-low-memory-in-pandas/).
