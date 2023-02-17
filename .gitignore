@@ -55,10 +55,10 @@ Thumbs.db
 wip/
 
 # Exclude large input files
-input/
+#input/
 
 # Exclude large output files
-output/
+#output/
 
 # Leave out __pycache__
 __pycache__/*
