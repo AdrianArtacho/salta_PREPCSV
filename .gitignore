@@ -59,3 +59,6 @@ input/
 
 # Exclude large output files
 output/
+
+# Leave out __pycache__
+__pycache__/*
