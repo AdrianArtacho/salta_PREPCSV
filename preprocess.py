@@ -35,7 +35,17 @@ table_size = csv_table.size
 print("The table size (after dropping) is", csv_table.size)
 
 
-# DIALOG to choose: Transpose dataframe?
+## DIALOG to choose: trim sequence
+import gui_trim
+valueTrim = gui_trim.main('')
+if valueTrim == None:
+	valueTrim = True	#default value if the dialog is closed prematurely
+print("Trim values at the beginning and end of sequence:", valueTrim)
+framerate = 30
+trim_frame_beg = int(valueTrim[0])*framerate
+print("trimming initial",trim_frame_beg,"frames")
+
+## DIALOG to choose: Transpose dataframe?
 import gui_trans
 valueTrans = gui_trans.main('')
 if valueTrans == None:
