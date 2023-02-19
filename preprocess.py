@@ -17,33 +17,33 @@ print("Filename, Extension:", name_string, ext_string)
 # csv_table=pd.read_table(browse_file, header=None, sep=',')
 csv_table=pd.read_table(browse_file, header=0, sep=',', skiprows=1)
 
-#REMOVE HEADER
-# csv_table=csv_table.values
-
-
-table_size = csv_table.size
-print("The table size is", csv_table.size)
-
-# DIALOG would you like to drop first row?
-# Example 1: Use DataFrame.iloc[] to drop first row 
-# csv_table = csv_table.iloc[0:]
-
-# Use DataFrame.drop() function to delete first row
-#csv_table.drop(index=csv_table.index[0], axis=0, inplace=True)
-
-table_size = csv_table.size
-print("The table size (after dropping) is", csv_table.size)
-
 
 ## DIALOG to choose: trim sequence
 import gui_trim
-valueTrim = gui_trim.main('')
+framerate = 30
+valueTrim = gui_trim.main(framerate)
 if valueTrim == None:
 	valueTrim = True	#default value if the dialog is closed prematurely
-print("Trim values at the beginning and end of sequence:", valueTrim)
-framerate = 30
-trim_frame_beg = int(valueTrim[0])*framerate
-print("trimming initial",trim_frame_beg,"frames")
+# print("Trim values at the beginning and end of sequence:", valueTrim)
+# framerate = 30
+# trim_frame_beg = int(valueTrim[0])*framerate
+
+orig_size = csv_table.size
+print("Trimming",valueTrim[0],"frames at the beginning of the sequence...")
+csv_table = csv_table.iloc[valueTrim[0]:]
+print("(table size went from",orig_size,"frames to", csv_table.size, "frames)")
+
+previous_size = csv_table.size
+print("Trimming",valueTrim[1],"frames at the end of the sequence...")
+negative_index = valueTrim[1]
+# print(negative_index)
+csv_table = csv_table.iloc[:-(negative_index) , :]
+# Using drop() function to delete last row
+# csv_table.drop(index=csv_table.index[-1],axis=0,inplace=True)
+# print(df)
+
+print("(table size went from",previous_size,"frames to", csv_table.size, "frames)")
+
 
 ## DIALOG to choose: Transpose dataframe?
 import gui_trans
