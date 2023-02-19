@@ -24,25 +24,24 @@ framerate = 30
 valueTrim = gui_trim.main(framerate)
 if valueTrim == None:
 	valueTrim = True	#default value if the dialog is closed prematurely
-# print("Trim values at the beginning and end of sequence:", valueTrim)
-# framerate = 30
-# trim_frame_beg = int(valueTrim[0])*framerate
 
-orig_size = csv_table.size
-print("Trimming",valueTrim[0],"frames at the beginning of the sequence...")
-csv_table = csv_table.iloc[valueTrim[0]:]
-print("(table size went from",orig_size,"frames to", csv_table.size, "frames)")
+if valueTrim == 'noTrim':
+	trim_surname = ''
+else:
+	orig_len = len(csv_table.index)
 
-previous_size = csv_table.size
-print("Trimming",valueTrim[1],"frames at the end of the sequence...")
-negative_index = valueTrim[1]
-# print(negative_index)
-csv_table = csv_table.iloc[:-(negative_index) , :]
-# Using drop() function to delete last row
-# csv_table.drop(index=csv_table.index[-1],axis=0,inplace=True)
-# print(df)
+	print("Trimming",valueTrim[0],"frames at the beginning of the sequence...")
+	csv_table = csv_table.iloc[valueTrim[0]:]
+	trim1_len = len(csv_table.index)
+	print("(table went from",orig_len,"frames to", trim1_len, "frames)")
 
-print("(table size went from",previous_size,"frames to", csv_table.size, "frames)")
+	print("Trimming",valueTrim[1],"frames at the end of the sequence...")
+	csv_table = csv_table.iloc[:-(valueTrim[1]) , :]
+	trim2_len = len(csv_table.index)
+	print("(table went from",trim1_len,"frames to", trim2_len, "frames)")
+
+	trim_surname = '(-'+str(valueTrim[2])+'s-'+str(valueTrim[3])+'s)'
+	print(trim_surname)
 
 
 ## DIALOG to choose: Transpose dataframe?
@@ -50,7 +49,7 @@ import gui_trans
 valueTrans = gui_trans.main('')
 if valueTrans == None:
 	valueTrans = True	#default value if the dialog is closed prematurely
-print("Transpose dataframe (rwos x cols):", valueTrans)
+print("Transpose dataframe (rows x cols):", valueTrans)
 
 # DIALOG to choose: Scale values?
 import gui_scale
@@ -117,7 +116,7 @@ else:
 #output_table = transp_table
 
 # WRITING DATAFRAME ONTO FILE
-output_filename = name_string+'_'+trans_surname+scale_surname+round_surname+'.csv'
+output_filename = name_string+trim_surname+'_'+trans_surname+scale_surname+round_surname+'.csv'
 output_table.to_csv('output/'+output_filename,index=False)
 
 print("Printing output_table:", output_table)

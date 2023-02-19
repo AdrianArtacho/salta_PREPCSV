@@ -12,16 +12,18 @@ def main(framerate):
         # message to be displayed
         text = "Enter second until which you would like to trim the beginning of the sequence"
         title = "Trimm Beginning"
-        d_text = "5"
+        d_text = "0"
         trimsecs_beg = enterbox(text, title, d_text)
-        trimframes_beg = int(trimsecs_beg)*framerate
+        trimframes_beg = int(round(float(trimsecs_beg)*framerate, 0))
+        # print("trimframes_beg", trimframes_beg)
         
         # message to be displayed
         text = "Enter second from which you would like to trim the end of the sequence"
         title = "Trimm Ending"
-        d_text = "3"
+        d_text = "0"
         trimsecs_end = enterbox(text, title, d_text)
-        trimframes_end = int(trimsecs_end)*framerate
+        trimframes_end = int(round(float(trimsecs_end)*framerate, 0))
+        # print("trimframes_end",trimframes_end)
 
         # title for the message box
         title = "Trim result"
@@ -30,9 +32,9 @@ def main(framerate):
         +" frames (" +str(trimsecs_end)+" seconds) "+"of the sequence.")
         msg = msgbox(message, title)
 
-        return (trimframes_beg, trimframes_end)
+        return (trimframes_beg, trimframes_end, trimsecs_beg, trimsecs_end)
     else:
-        return (0, 0)
+        return ('noTrim')
 
 if __name__ == '__main__':
     main(sys.argv)
