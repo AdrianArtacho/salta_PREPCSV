@@ -15,14 +15,42 @@ print("Filename, Extension:", name_string, ext_string)
 
 # csv_table=pd.read_table(browse_file, header=None, sep=',', low_memory=False)
 # csv_table=pd.read_table(browse_file, header=None, sep=',')
-csv_table=pd.read_table(browse_file, header=0, sep=',', skiprows=1)
+# csv_table=pd.read_table(browse_file, header=0, sep=',', skiprows=1)
+csv_table=pd.read_table(browse_file, header=0, sep=',')
 
+
+## DIALOG to choose joints based on Entropy
+import gui_entropy
+valueEntropy = gui_entropy.main('')
+if valueEntropy == None:
+	valueEntropy = True	#default value if the dialog is closed prematurely
+print("Picked joints based on Entropy:", valueEntropy)
+pick_surname = 'E'+str(len(valueEntropy))
+
+col_names = [] # columns to be kepr in the dataframe
+for i in valueEntropy:
+	col_names.append('x'+str(int(i)))
+	col_names.append('y'+str(int(i)))
+	col_names.append('z'+str(int(i)))
+print(col_names)
+# debugger = csv_table[csv_table.columns[cols]]
+csv_table = csv_table[col_names]
+# print(debugger.shape)
+# data_top = debugger.head()
+# print(data_top)
+
+
+## DEBUG: show state of the data
+csv_table.to_csv('output/'+name_string+'_picked.csv')
+
+# exit()
 
 ## DIALOG to choose: trim sequence
 import gui_trim
 framerate = 30
 valueTrim = gui_trim.main(framerate)
 if valueTrim == None:
+	print("closed trim dialog")
 	valueTrim = True	#default value if the dialog is closed prematurely
 
 if valueTrim == 'noTrim':
@@ -116,7 +144,7 @@ else:
 #output_table = transp_table
 
 # WRITING DATAFRAME ONTO FILE
-output_filename = name_string+trim_surname+'_'+trans_surname+scale_surname+round_surname+'.csv'
+output_filename = name_string+trim_surname+pick_surname+'_'+trans_surname+scale_surname+round_surname+'.csv'
 output_table.to_csv('output/'+output_filename,index=False)
 
 print("Printing output_table:", output_table)
