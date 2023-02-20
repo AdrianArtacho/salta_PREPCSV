@@ -19,16 +19,35 @@ print("Filename, Extension:", name_string, ext_string)
 csv_table=pd.read_table(browse_file, header=0, sep=',')
 
 
-## DIALOG to choose joints based on Entropy
-import gui_entropy
-valueEntropy = gui_entropy.main('')
-if valueEntropy == None:
-	valueEntropy = True	#default value if the dialog is closed prematurely
-print("Picked joints based on Entropy:", valueEntropy)
-pick_surname = 'E'+str(len(valueEntropy))
+
+# CHOOSE HOW TO PICK THE FEATURES
+sort_choices = ["leave as it is", "Sort by Entropy", "Sort by Slope", "Sort by Smoothness"]
+sort_output = choicebox("Choose how to sort the features (joints)", "Sort Features", sort_choices)
+
+if sort_output == sort_choices[1]:
+	## DIALOG to choose joints based on Entropy
+	import gui_entropy
+	print("browse_filebrowse_filebrowse_file",browse_file)
+	valueEntropy = gui_entropy.main(browse_file)
+	if valueEntropy == None:
+		valueEntropy = True	#default value if the dialog is closed prematurely
+	print("Picked joints based on Entropy:", valueEntropy)
+	pick_surname = 'E'+str(len(valueEntropy))
+	picked_cols = valueEntropy
+
+elif sort_output == sort_choices[2]:
+	## DIALOG to choose joints based on Slope
+	import gui_slope
+	valueSlope = gui_slope.main(browse_file)
+	if valueSlope == None:
+		valueSlope = True	#default value if the dialog is closed prematurely
+	print("Picked joints based on Slope:", valueSlope)
+	pick_surname = 'E'+str(len(valueSlope))
+	picked_cols = valueSlope
+
 
 col_names = [] # columns to be kepr in the dataframe
-for i in valueEntropy:
+for i in picked_cols:
 	col_names.append('x'+str(int(i)))
 	col_names.append('y'+str(int(i)))
 	col_names.append('z'+str(int(i)))

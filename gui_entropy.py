@@ -3,17 +3,34 @@ from math import e
 import pandas as pd
 import sys
 from easygui import *
+import os
 
 def pandas_entropy(column, base=None):
     vc = pd.Series(column).value_counts(normalize=True, sort=False)
     base = e if base is None else base
     return -(vc * np.log(vc)/np.log(base)).sum()
 
-def main(args):
+# empty list to read list from a file
+joint_names = []
 
+# open file and read the content in a list
+with open(r'joint_list.txt', 'r') as fp:
+    for line in fp:
+        # remove linebreak from a current name
+        # linebreak is the last character of each line
+        x = line[:-1]
+
+        # add current item to the list
+        joint_names.append(x)
+
+# display list
+# print(names)
+
+def main(args):
+    print("ARGS---",args)
     ## DUMMY input
-    input_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
-    # input_file = args
+    # input_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
+    input_file = args
     csv_table=pd.read_table(input_file, header=0, sep=',')
 
     total_shape = csv_table.shape
@@ -25,7 +42,7 @@ def main(args):
 
     ## Create RESULTS dataframe
     results = pd.DataFrame()
-    print(results)
+    # print(results)
     # results["C"] = [10, 20, 30, 40]
     # print(results)
 
@@ -53,8 +70,10 @@ def main(args):
         Entropy_combined = Entropy_x + Entropy_y + Entropy_z
         # print("The combined Entropy of joint",'#'+str(joint_id),"is",Entropy_combined)
 
+        joint = joint_names[joint_id]
+
         # results['id'+joint_id] = [10, 20, 30, 40]
-        new_row = {'x':Entropy_x, 'y':Entropy_y, 'z':Entropy_z, 'E':Entropy_combined, 'id':int(joint_id)}
+        new_row = {'x':Entropy_x, 'y':Entropy_y, 'z':Entropy_z, 'E':Entropy_combined, 'id':int(joint_id), 'JOINT':joint}
         results = results.append(new_row, ignore_index=True)
         
         # new_results = pd.DataFrame(new_row, columns=['x','y','E','id'])
@@ -75,17 +94,28 @@ def main(args):
     col_list = sorted_results["id"].values.tolist()
     # print(col_list)
     
+    sorted_joints = sorted_results["JOINT"].values.tolist()
 
     # message to be displayed
-    text = ("The most expressive joints (based on the entropy of their coodinates values) are"+str(col_list)
+    text = ("The most expressive joints (based on the entropy of their coodinates values) are"+str(sorted_joints)
             +". Pick the number of joints (sorted by expressiveness) you want to include in the data:")
     title = "Pick joints based on Entropy"
     d_text = total_joints
     pickedValues = enterbox(text, title, d_text)
     # print("pickedValues",pickedValues)
 
+    ## Write joint order as .TXT
+    filename_orig = input_file.split(os.sep)[-1]
+    filename_noext = os.path.splitext(filename_orig)
+    filename_write = 'output/'+filename_noext[0]+'-Entropy.txt'
+    print("filename", filename_write) # e.g. Benet.csv
+    file = open(filename_write,'w')
+    file.writelines(line + '\n' for line in sorted_joints)
+    # file.writelines(sorted_joints+"\n")
+    file.close()
+
     picked_list = col_list[:int(pickedValues)]
-    # print(picked_list)
+    print("Focusing on:", sorted_joints[:int(pickedValues)])
     return picked_list
 
 if __name__ == '__main__':
