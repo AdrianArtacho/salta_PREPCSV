@@ -4,9 +4,15 @@ import easygui
 from easygui import *
 import os
 
+browsing = False
 
-# DIALOG to choose source file
-browse_file = easygui.fileopenbox()
+## DIALOG to choose source file
+if browsing:
+	browse_file = easygui.fileopenbox()
+else:
+	## DUMMY input
+	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
+
 splitted_path = os.path.splitext(browse_file)
 print("Absolute path:", splitted_path[0])
 name_string = os.path.basename(splitted_path[0])
@@ -20,31 +26,17 @@ csv_table=pd.read_table(browse_file, header=0, sep=',')
 
 
 
-# CHOOSE HOW TO PICK THE FEATURES
-sort_choices = ["leave as it is", "Sort by Entropy", "Sort by Slope", "Sort by Smoothness"]
-sort_output = choicebox("Choose how to sort the features (joints)", "Sort Features", sort_choices)
+## DIALOG to choose joints based on Entropy
+import gui_sort
+print("browse_filebrowse_filebrowse_file",browse_file)
+valueSort = gui_sort.main(browse_file)
+if valueSort == None:
+	valueSort = True	#default value if the dialog is closed prematurely
+print("Picked joints based on:", valueSort[0])
+pick_surname = str(valueSort[2])+str(len(valueSort[1]))
 
-if sort_output == sort_choices[1]:
-	## DIALOG to choose joints based on Entropy
-	import gui_entropy
-	print("browse_filebrowse_filebrowse_file",browse_file)
-	valueEntropy = gui_entropy.main(browse_file)
-	if valueEntropy == None:
-		valueEntropy = True	#default value if the dialog is closed prematurely
-	print("Picked joints based on Entropy:", valueEntropy)
-	pick_surname = 'E'+str(len(valueEntropy))
-	picked_cols = valueEntropy
-
-elif sort_output == sort_choices[2]:
-	## DIALOG to choose joints based on Slope
-	import gui_slope
-	valueSlope = gui_slope.main(browse_file)
-	if valueSlope == None:
-		valueSlope = True	#default value if the dialog is closed prematurely
-	print("Picked joints based on Slope:", valueSlope)
-	pick_surname = 'E'+str(len(valueSlope))
-	picked_cols = valueSlope
-
+# print("valueSort[0]",valueSort[0])
+picked_cols = valueSort[1]
 
 col_names = [] # columns to be kepr in the dataframe
 for i in picked_cols:
@@ -60,7 +52,7 @@ csv_table = csv_table[col_names]
 
 
 ## DEBUG: show state of the data
-csv_table.to_csv('output/'+name_string+'_picked.csv')
+# csv_table.to_csv('output/'+name_string+'_picked.csv')
 
 # exit()
 
