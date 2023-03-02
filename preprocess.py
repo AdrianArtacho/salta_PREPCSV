@@ -11,7 +11,8 @@ if browsing:
 	browse_file = easygui.fileopenbox()
 else:
 	## DUMMY input
-	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
+	# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
+	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/benet.wav_st.csv'
 
 splitted_path = os.path.splitext(browse_file)
 print("Absolute path:", splitted_path[0])
