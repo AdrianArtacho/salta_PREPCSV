@@ -3,14 +3,18 @@ from sklearn.preprocessing import MinMaxScaler
 import easygui
 from easygui import *
 import os
+import gui_abstractions.gui_choosefile as gui_choosefile
 
-browsing = False
+browsing = True
 
 ## DIALOG to choose source file
 if browsing:
-	browse_file = easygui.fileopenbox()
-else:
-	## DUMMY input
+	# browse_file = easygui.fileopenbox()
+	# import gui_abstractions.gui_choosefile as gui_choosefile
+	browse_file = gui_choosefile(["Choose source (.csv) file", ".venv", ".csv"])
+	# input_file = gui_choosefile.main(["Choose .csv file with audio features (.wav_st.csv)", "/pyAudioAnalysis/pyAudioAnalysis/", ".csv"])
+
+else:	## DUMMY input
 	# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
 	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/benet.wav_st.csv'
 

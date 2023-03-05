@@ -62,6 +62,13 @@ output/*
 
 # Leave out __pycache__
 __pycache__/*
+__pycache__/
+gui_abstractions/__pycache__/
+gui_abstractions/__pycache__/*
 
 # Ignore all the contents of a folder, but keep empy folder structure
 !*.gitkeep
+
+# Ignore (do not sync) the WIP folder
+wip/*
+wip
