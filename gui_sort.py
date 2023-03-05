@@ -143,10 +143,15 @@ def main(args):
         
         headers_list = csv_table.columns.values.tolist()
 
+        print("len of headers list", len(headers_list))
+
         ## Statistical analysis on every audio feature
-        feature_id = 0  # where to start
+        feature_id = 1  # where to start
         print("while", feature_id, "is < than", total_features)
         # exit()
+
+        print("number of JOINT NAMES", len(joint_names))
+
         while (feature_id < total_features):
             # print(feature_id, headers_list[feature_id])
 
@@ -162,7 +167,8 @@ def main(args):
             elif sort_output == sort_choices[3]:
                 stats_v = stats.stdev(diff(feature_col))/abs(stats.mean(diff(feature_col)))
 
-            print(feature_id, headers_list[feature_id], stats_v, joint_names[feature_id])
+            # print(feature_id, headers_list[feature_id], stats_v, joint_names[feature_id])
+            print(feature_id, headers_list[feature_id], stats_v)
 
             stats_combined = stats_v
             joint = joint_names[feature_id]
