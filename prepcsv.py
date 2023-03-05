@@ -2,7 +2,7 @@ import os
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 
-browsing = True
+browsing = False
 
 ## DIALOG to choose source file
 if browsing:
@@ -10,7 +10,8 @@ if browsing:
 	browse_file = gui_choosefile.main(["Choose source (.csv) file", "/pyAudioAnalysis/pyAudioAnalysis/", ".csv"])
 
 else:	## DUMMY input
-	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/benet.wav_st.csv'
+	# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/benet.wav_st.csv'
+	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
 
 
 print(browse_file)
