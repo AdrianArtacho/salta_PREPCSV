@@ -25,3 +25,7 @@ Columns have mixed types. Specify dtype option on import or set low_memory=False
 ```
 
 I found the solution [here](https://www.roelpeters.be/solved-dtypewarning-columns-have-mixed-types-specify-dtype-option-on-import-or-set-low-memory-in-pandas/).
+
+## To-DO ##
+
+* fix the deprecation warning concerning append (use concat instead). Solution documented in *+coding.md*.
