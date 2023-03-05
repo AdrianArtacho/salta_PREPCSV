@@ -10,8 +10,8 @@ if browsing:
 	browse_file = gui_choosefile.main(["Choose source (.csv) file", "/pyAudioAnalysis/pyAudioAnalysis/", ".csv"])
 
 else:	## DUMMY input
-	# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/benet.wav_st.csv'
-	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
+	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/benet.wav_st.csv'
+	# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
 
 
 print(browse_file)

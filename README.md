@@ -8,7 +8,8 @@ The MATLAB implementation requires a 'dataframe' with values between -100 and 10
 * run main script `preprocess.py`
 
 ```python
-    python preprocess.py
+    python prepcsv.py
+    #preprocess used to work as well (backup)
 ```
 
 ---

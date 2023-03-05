@@ -13,12 +13,20 @@ def pandas_entropy(column, base=None):
     return -(vc * np.log(vc)/np.log(base)).sum()
 
 ## Populate list with elements from the 'list-joints.txt'file.
+# joint_names = []
+# with open(r'list-joints.txt', 'r') as fp:
+#     for line in fp:
+#         # remove linebreak (last character) from a current name, in each line
+#         x = line[:-1]
+#         joint_names.append(x)
+
 joint_names = []
-with open(r'list-joints.txt', 'r') as fp:
+with open(r'list-audiofeatures.txt', 'r') as fp:
     for line in fp:
         # remove linebreak (last character) from a current name, in each line
         x = line[:-1]
         joint_names.append(x)
+
 
 
 def main(args):
@@ -32,6 +40,20 @@ def main(args):
     type_of_input = choicebox("What is the source of the input data?", "Input type", input_types)
     print("type_of_input", type_of_input)
 
+    sort_choices = ["leave it raw", "Sort by Entropy", "Sort by standard Deviation", "Sort by Smoothness"]
+
+    # CHOOSE HOW TO PICK THE FEATURES
+    # sort_choices = ["leave it raw", "Sort by Entropy", "Sort by standard Deviation", "Sort by Smoothness"]
+    sort_output = choicebox("Choose how to sort the features", "Sort Features", sort_choices)
+    # print("sort_output",sort_output)
+    defining_word = (sort_output.split())[-1] ## e.g. 'Entropy'
+    print("defining_word",defining_word)
+    defining_char = defining_word[0]
+    print("defining_char", defining_char)
+
+    ## Create RESULTS dataframe
+    results = pd.DataFrame()
+
     if type_of_input == input_types[0]:
 
         csv_table=pd.read_table(input_file, header=0, sep=',')
@@ -41,19 +63,6 @@ def main(args):
         grouping = 3
         total_joints = int(total_shape[1]/grouping)
         print("total_joints:", total_joints)
-
-        ## Create RESULTS dataframe
-        results = pd.DataFrame()
-
-
-        # CHOOSE HOW TO PICK THE FEATURES
-        sort_choices = ["leave it raw", "Sort by Entropy", "Sort by standard Deviation", "Sort by Smoothness"]
-        sort_output = choicebox("Choose how to sort the features (joints)", "Sort Features", sort_choices)
-        # print("sort_output",sort_output)
-        defining_word = (sort_output.split())[-1] ## e.g. 'Entropy'
-        print("defining_word",defining_word)
-        defining_char = defining_word[0]
-        print("defining_char", defining_char)
 
         ## Statistical analysis on every joint
         joint_id = 0
@@ -84,27 +93,88 @@ def main(args):
 
             new_row = {'x':stats_x, 'y':stats_y, 'z':stats_z, 'COMBI':stats_combined, 'id':int(joint_id), 'JOINT':joint}
             results = results.append(new_row, ignore_index=True)
-            
-        
+
             joint_id = joint_id + 1
 
+        sorted_results = results.sort_values('COMBI', ascending=False)
+        print(sorted_results)
+
+        col_list = sorted_results["id"].values.tolist()
+        sorted_features = sorted_results["JOINT"].values.tolist()
+
+    elif type_of_input == input_types[1]:
+        # print(" Audio features!")
+
+        csv_table=pd.read_table(input_file, header=0, sep=',')
+
+        total_shape = csv_table.shape
+        total_features = total_shape[1]
+        total_frames = total_shape[0]
+        print("Total audio features are", total_features)
+        print("Total number of frames is", total_frames)
+        # grouping = 3
+        # total_joints = int(total_shape[1]/grouping)
+        # print("total_joints:", total_joints)
+        indep_features = round(total_features/2)
+        print("indep_features", indep_features)
+
+        csv_table.head(3)
+        # print(csv_table.iloc[0])
+        print("---------------")
+        print(csv_table.iloc[:1])
+        
+        headers_list = csv_table.columns.values.tolist()
+
+        ## Statistical analysis on every audio feature
+        feature_id = 0  # where to start
+        print("while", feature_id, "is < than", total_features)
+        # exit()
+        while (feature_id < total_features):
+            # print(feature_id, headers_list[feature_id])
+
+            feature_col = csv_table[headers_list[feature_id]]
+
+            if sort_output == sort_choices[1]: ## Entropy
+                stats_v = pandas_entropy(feature_col)
+
+            elif sort_output == sort_choices[2]: ## Slope
+                dx = 0.5
+                stats_v = sum(diff(feature_col)/dx)
+
+            elif sort_output == sort_choices[3]:
+                stats_v = stats.stdev(diff(feature_col))/abs(stats.mean(diff(feature_col)))
+
+            print(feature_id, headers_list[feature_id], stats_v, joint_names[feature_id])
+
+            stats_combined = stats_v
+            joint = joint_names[feature_id]
+
+            new_row = {'COMBI':stats_combined, 'id':int(feature_id), 'JOINT':joint}
+            results = results.append(new_row, ignore_index=True)
+
+            feature_id = feature_id + 1
+            
+        
+        # print(joint_names)
+        # print(len(joint_names))
+        # exit()
 
 
         sorted_results = results.sort_values('COMBI', ascending=False)
         print(sorted_results)
 
         col_list = sorted_results["id"].values.tolist()
-        
-        sorted_joints = sorted_results["JOINT"].values.tolist()
+        sorted_features = sorted_results["JOINT"].values.tolist()
 
-    # display_joints = '\nHola \nQue \nTal'
-    # message to be displayed
-    text = ("The most expressive features are"+str(sorted_joints)
+
+        # exit()
+
+
+
+    ##BACK to main thread...
+    text = ("The most expressive features are"+str(sorted_features)
             +". Pick the number of features (sorted by expressiveness) you want to include in the data:")
-    # title = "Pick joints"
-    # d_text = total_joints
     pickedValues = enterbox(text, "Pick joints", total_joints)
-    # print("pickedValues",pickedValues)
 
     ## Write joint order as .TXT
     filename_orig = input_file.split(os.sep)[-1]
@@ -113,12 +183,11 @@ def main(args):
     filename_write = 'output/'+filename_noext[0]+'-'+filename_sortOption+'.txt'
     print("filename", filename_write) # e.g. Benet.csv
     file = open(filename_write,'w')
-    file.writelines(line + '\n' for line in sorted_joints)
-    # file.writelines(sorted_joints+"\n")
+    file.writelines(line + '\n' for line in sorted_features)
     file.close()
 
     picked_list = col_list[:int(pickedValues)]
-    print("Focusing on:", sorted_joints[:int(pickedValues)])
+    print("Focusing on:", sorted_features[:int(pickedValues)])
     return (defining_word, picked_list, defining_char)
 
 if __name__ == '__main__':
