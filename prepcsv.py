@@ -2,7 +2,7 @@ import os
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 
-browsing = False
+browsing = True
 
 ## DIALOG to choose source file
 if browsing:

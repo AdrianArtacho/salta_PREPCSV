@@ -12,9 +12,9 @@ def pandas_entropy(column, base=None):
     base = e if base is None else base
     return -(vc * np.log(vc)/np.log(base)).sum()
 
-## Populate list with elements from the 'joint_list.txt'file.
+## Populate list with elements from the 'list-joints.txt'file.
 joint_names = []
-with open(r'joint_list.txt', 'r') as fp:
+with open(r'list-joints.txt', 'r') as fp:
     for line in fp:
         # remove linebreak (last character) from a current name, in each line
         x = line[:-1]
@@ -27,6 +27,11 @@ def main(args):
     ## DUMMY input
     # input_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
     input_file = args
+
+    input_types = ["MediaPipe", "pyAudioAnalysis"]
+    type_of_input = choicebox("What is the source of the input data?", "Input type", input_types)
+    print("type_of_input", type_of_input)
+
     csv_table=pd.read_table(input_file, header=0, sep=',')
 
     total_shape = csv_table.shape
