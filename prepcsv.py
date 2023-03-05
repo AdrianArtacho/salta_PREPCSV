@@ -26,7 +26,7 @@ print("Filename, Extension:", name_string, ext_string)
 # csv_table=pd.read_table(browse_file, header=None, sep=',')
 # csv_table=pd.read_table(browse_file, header=0, sep=',', skiprows=1)
 csv_table=pd.read_table(browse_file, header=0, sep=',')
-
+headers_list = csv_table.columns.values.tolist()
 
 
 ## DIALOG to choose joints based on Entropy
@@ -40,12 +40,23 @@ pick_surname = str(valueSort[2])+str(len(valueSort[1]))
 
 # print("valueSort[0]",valueSort[0])
 picked_cols = valueSort[1]
+print("picked_cols", picked_cols)
 
-col_names = [] # columns to be kepr in the dataframe
-for i in picked_cols:
-	col_names.append('x'+str(int(i)))
-	col_names.append('y'+str(int(i)))
-	col_names.append('z'+str(int(i)))
+type_of_input = valueSort[3]                # MediaPipe, pyAudioAnalysis
+print("type_of_input", type_of_input)
+
+col_names = [] # columns to be kept in the dataframe
+if type_of_input == 'MediaPipe':
+    for i in picked_cols:
+        col_names.append('x'+str(int(i)))
+        col_names.append('y'+str(int(i)))
+        col_names.append('z'+str(int(i)))
+elif type_of_input == 'pyAudioAnalysis':
+    for i in picked_cols:
+	    col_names.append(headers_list[i])
+    
+    # print("pyAudioAnalysis")
+
 print(col_names)
 # debugger = csv_table[csv_table.columns[cols]]
 csv_table = csv_table[col_names]

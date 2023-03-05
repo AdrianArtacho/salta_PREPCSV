@@ -40,6 +40,24 @@ def main(args):
     type_of_input = choicebox("What is the source of the input data?", "Input type", input_types)
     print("type_of_input", type_of_input)
 
+    ## Populate list with elements from the 'list-joints.txt'file.
+    joint_names = []
+    if type_of_input == input_types[0]:
+     
+        with open(r'list-joints.txt', 'r') as fp:
+            for line in fp:
+                # remove linebreak (last character) from a current name, in each line
+                x = line[:-1]
+                joint_names.append(x)
+    elif type_of_input == input_types[1]:
+
+        with open(r'list-audiofeatures.txt', 'r') as fp:
+            for line in fp:
+                # remove linebreak (last character) from a current name, in each line
+                x = line[:-1]
+                joint_names.append(x)
+
+
     sort_choices = ["leave it raw", "Sort by Entropy", "Sort by standard Deviation", "Sort by Smoothness"]
 
     # CHOOSE HOW TO PICK THE FEATURES
@@ -61,12 +79,12 @@ def main(args):
         total_shape = csv_table.shape
         print(total_shape[1])
         grouping = 3
-        total_joints = int(total_shape[1]/grouping)
-        print("total_joints:", total_joints)
+        total_features = int(total_shape[1]/grouping)
+        print("total_features:", total_features)
 
         ## Statistical analysis on every joint
         joint_id = 0
-        while (joint_id < total_joints):
+        while (joint_id < total_features):
             x_coor = csv_table['x'+str(joint_id)]
             y_coor = csv_table['y'+str(joint_id)]
             z_coor = csv_table['z'+str(joint_id)]
@@ -113,8 +131,8 @@ def main(args):
         print("Total audio features are", total_features)
         print("Total number of frames is", total_frames)
         # grouping = 3
-        # total_joints = int(total_shape[1]/grouping)
-        # print("total_joints:", total_joints)
+        # total_features = int(total_shape[1]/grouping)
+        # print("total_features:", total_features)
         indep_features = round(total_features/2)
         print("indep_features", indep_features)
 
@@ -174,7 +192,7 @@ def main(args):
     ##BACK to main thread...
     text = ("The most expressive features are"+str(sorted_features)
             +". Pick the number of features (sorted by expressiveness) you want to include in the data:")
-    pickedValues = enterbox(text, "Pick joints", total_joints)
+    pickedValues = enterbox(text, "Pick joints", total_features)
 
     ## Write joint order as .TXT
     filename_orig = input_file.split(os.sep)[-1]
@@ -188,7 +206,7 @@ def main(args):
 
     picked_list = col_list[:int(pickedValues)]
     print("Focusing on:", sorted_features[:int(pickedValues)])
-    return (defining_word, picked_list, defining_char)
+    return (defining_word, picked_list, defining_char, type_of_input)
 
 if __name__ == '__main__':
     main(sys.argv)
