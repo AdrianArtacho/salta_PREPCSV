@@ -20,12 +20,12 @@ def pandas_entropy(column, base=None):
 #         x = line[:-1]
 #         joint_names.append(x)
 
-joint_names = []
-with open(r'list-audiofeatures.txt', 'r') as fp:
-    for line in fp:
-        # remove linebreak (last character) from a current name, in each line
-        x = line[:-1]
-        joint_names.append(x)
+# joint_names = []
+# with open(r'list-audiofeatures.txt', 'r') as fp:
+#     for line in fp:
+#         # remove linebreak (last character) from a current name, in each line
+#         x = line[:-1]
+#         joint_names.append(x)
 
 
 
