@@ -29,12 +29,18 @@ def pandas_entropy(column, base=None):
 
 
 
-def main(args):
+def main(**kwargs):
+    # print('kwargs sort', )
+    for key, value in kwargs.items():
+        print(key, value)
+        if key == 'input_file':
+            input_file = value
+    
 
-    print("ARGS---",args)
+    print("KWARGS---",kwargs)
     ## DUMMY input
     # input_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
-    input_file = args
+    # input_file = args
 
     input_types = ["MediaPipe", "pyAudioAnalysis"]
     type_of_input = choicebox("What is the source of the input data?", "Input type", input_types)

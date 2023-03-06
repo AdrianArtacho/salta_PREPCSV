@@ -76,7 +76,7 @@ def main(**kwargs):
 	## DIALOG to choose joints based on Entropy
 	import gui_sort
 	print("browse_filebrowse_filebrowse_file",browse_file)
-	valueSort = gui_sort.main(browse_file)
+	valueSort = gui_sort.main(input_file=browse_file)
 	if valueSort == None:
 		valueSort = True	#default value if the dialog is closed prematurely
 	print("Picked joints based on:", valueSort[0])
