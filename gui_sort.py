@@ -13,38 +13,48 @@ def pandas_entropy(column, base=None):
     base = e if base is None else base
     return -(vc * np.log(vc)/np.log(base)).sum()
 
-## Populate list with elements from the 'list-joints.txt'file.
-# joint_names = []
-# with open(r'list-joints.txt', 'r') as fp:
-#     for line in fp:
-#         # remove linebreak (last character) from a current name, in each line
-#         x = line[:-1]
-#         joint_names.append(x)
-
-# joint_names = []
-# with open(r'list-audiofeatures.txt', 'r') as fp:
-#     for line in fp:
-#         # remove linebreak (last character) from a current name, in each line
-#         x = line[:-1]
-#         joint_names.append(x)
-
-
-
 def main(**kwargs):
-    # print('kwargs sort', )
+    ##--------- Default vlaues
+    askgui_type_of_input = True
+    askgui_sort_criterion = True
+    askgui_pickedValues = True
+    ##-----------------------
+    print("KWARGS---(gui_sort)",kwargs)
     for key, value in kwargs.items():
         print(key, value)
         if key == 'input_file':
             input_file = value
-    
+        elif key == 'file_source':
+            if value == 'ask':
+                askgui_type_of_input = True
+            else:
+                askgui_type_of_input = False    ## No need to ask anymore
+                type_of_input = value
+        elif key == 'sort_criterion':
+            if value == 'ask':
+                askgui_sort_criterion = True
+            else:
+                askgui_sort_criterion =  False  ## No need to ask anymore
+                sort_output = value
+        elif key == 'pickedValues':
+            if value == 'ask':
+                askgui_pickedValues = True
+            else:
+                askgui_pickedValues = False
+                pickedValues = value
 
-    print("KWARGS---",kwargs)
+
+    
+    # 'file_source': 'pyAudioAnalysis', 'sort_criterion': 'Entropy', 'sort_picked': 19
+
     ## DUMMY input
     # input_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
     # input_file = args
 
     input_types = ["MediaPipe", "pyAudioAnalysis"]
-    type_of_input = choicebox("What is the source of the input data?", "Input type", input_types)
+    if askgui_type_of_input:
+        type_of_input = choicebox("What is the source of the input data?", "Input type", input_types)
+    
     print("type_of_input", type_of_input)
 
     ## Populate list with elements from the 'list-joints.txt'file.
@@ -65,10 +75,12 @@ def main(**kwargs):
                 joint_names.append(x)
 
     # CHOOSE HOW TO PICK THE FEATURES
-    sort_choices = ["leave it raw", "Sort by Entropy", "Sort by standard Deviation", "Sort by Smoothness", "Random"]
-    # sort_choices = ["leave it raw", "Sort by Entropy", "Sort by standard Deviation", "Sort by Smoothness"]
-    sort_output = choicebox("Choose how to sort the features", "Sort Features", sort_choices)
-    # print("sort_output",sort_output)
+    sort_choices = ["leave it Unsorted", "Sort by Entropy", "Sort by standard Deviation", "Sort by Smoothness", "Random"]
+
+    if askgui_sort_criterion:
+        sort_output = choicebox("Choose how to sort the features", "Sort Features", sort_choices)
+        
+    # print("sort_output: ",sort_output)
     defining_word = (sort_output.split())[-1] ## e.g. 'Entropy'
     print("defining_word",defining_word)
     defining_char = defining_word[0]
@@ -168,13 +180,17 @@ def main(**kwargs):
         # exit()
 
         print("number of JOINT NAMES", len(joint_names))
-
+        print("SORT _ OUTPUT !!", sort_output)
+        tmp = []        # initialize list
         while (feature_id < total_features):
             # print(feature_id, headers_list[feature_id])
 
             feature_col = csv_table[headers_list[feature_id]]
+            if sort_output == sort_choices[0]: ## !!! COPIED FROM sort_choices[2]
+                dx = 0.5
+                stats_v = sum(diff(feature_col)/dx)
 
-            if sort_output == sort_choices[1]: ## Entropy
+            elif sort_output == sort_choices[1]: ## Entropy
                 stats_v = pandas_entropy(feature_col)
 
             elif sort_output == sort_choices[2]: ## Slope, Standard deviation
@@ -184,17 +200,23 @@ def main(**kwargs):
             elif sort_output == sort_choices[3]: ## Sort by Smoothness
                 stats_v = stats.stdev(diff(feature_col))/abs(stats.mean(diff(feature_col)))
 
+            elif sort_output == sort_choices[4]: ## !! copied from sort_choices[2]
+                dx = 0.5
+                stats_v = sum(diff(feature_col)/dx)
+
             # print(feature_id, headers_list[feature_id], stats_v, joint_names[feature_id])
             print(feature_id, headers_list[feature_id], stats_v)
 
             stats_combined = stats_v
             joint = joint_names[feature_id]
 
-            new_row = {'COMBI':stats_combined, 'id':int(feature_id), 'JOINT':joint}
-            results = results.append(new_row, ignore_index=True)
+            # new_row = {'COMBI':stats_combined, 'id':int(feature_id), 'JOINT':joint}
+            tmp.append({'COMBI':stats_combined, 'id':int(feature_id), 'JOINT':joint})
+            # results = results.append(new_row, ignore_index=True)
 
             feature_id = feature_id + 1
             
+        results = pd.concat([results, pd.DataFrame(tmp)], axis=0, ignore_index=True)      # concatenate after loop
         
         # print(joint_names)
         # print(len(joint_names))
@@ -217,9 +239,15 @@ def main(**kwargs):
 
 
     ##BACK to main thread...
-    text = ("The most expressive features are"+str(sorted_features)
-            +". Pick the number of features (sorted by expressiveness) you want to include in the data:")
-    pickedValues = enterbox(text, "Pick joints", total_features)
+    if askgui_pickedValues:
+        text = ("The most expressive features are"+str(sorted_features)
+                +". Pick the number of features (sorted by expressiveness) you want to include in the data:")
+        pickedValues = enterbox(text, "Pick features", total_features)
+
+    if pickedValues == 'all':
+        pickedValues = total_features
+    print("The number of picked features is", pickedValues)
+    
 
     ## Write joint order as .TXT
     filename_orig = input_file.split(os.sep)[-1]
@@ -233,7 +261,8 @@ def main(**kwargs):
 
     picked_list = col_list[:int(pickedValues)]
     print("Focusing on:", sorted_features[:int(pickedValues)])
-    return (defining_word, picked_list, defining_char, type_of_input)
+    return (defining_word, picked_list, defining_char, type_of_input, pickedValues)
 
 if __name__ == '__main__':
-    main(sys.argv)
+    # main(sys.argv)
+    main()
