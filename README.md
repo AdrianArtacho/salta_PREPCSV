@@ -1,8 +1,8 @@
-# Pre-Process CSV #
+# Pre-Process CSV
 
 The MATLAB implementation requires a 'dataframe' with values between -100 and 100 (scaled), with columns representing the frames (transposed). It might also be beneficial to round values to closer intege ro save memory (the latter point might need deep reworkings of the Matlab code to effectively save disk space).
 
-## Usage ##
+## Usage
 
 * activate virtual environment
 * run main script `preprocess.py`
@@ -14,9 +14,21 @@ The MATLAB implementation requires a 'dataframe' with values between -100 and 10
 
 ---
 
-## Log~ ##
+### Preprocessing in batch
 
-### Issue with dtypes ###
+Run the wrapper file:
+
+```python
+python prepcsv_batch.py
+```
+
+Make sure to set the arguments explained in that file...
+
+---
+
+## Log~
+
+### Issue with dtypes
 
 Basically this issue:
 
@@ -26,6 +38,6 @@ Columns have mixed types. Specify dtype option on import or set low_memory=False
 
 I found the solution [here](https://www.roelpeters.be/solved-dtypewarning-columns-have-mixed-types-specify-dtype-option-on-import-or-set-low-memory-in-pandas/).
 
-## To-DO ##
+## To-Do
 
 * fix the deprecation warning concerning append (use concat instead). Solution documented in *+coding.md*.

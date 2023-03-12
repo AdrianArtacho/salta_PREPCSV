@@ -7,6 +7,7 @@ import sys
 
 def main(**kwargs):
 	# print("args:", kwargs)
+	print("KWARGS---(prepcsv)",kwargs)
 
 	##---------------------Defaults
 	browsing = True
@@ -19,6 +20,9 @@ def main(**kwargs):
 	roundValues = True
 	ask_trans = True
 	valueTrans = True
+	file_source = 'ask'
+	sort_criterion = 'ask'
+	pickedValues = 'ask'
 	##----------------------------
 
 	for key, value in kwargs.items():
@@ -43,6 +47,14 @@ def main(**kwargs):
 		elif key == 'transpose_file':
 			ask_trans = False		# No need to ask, if there is an argument
 			valueTrans = value				# If the value passed is True
+		elif key == 'file_source':	# i.e. MediaPipe, pyAudioAnalysis
+			file_source = value
+		elif key == 'sort_criterion':
+			sort_criterion =  value
+			print('Entropy')
+		elif key == 'pickedValues':
+			pickedValues = value
+			# print("Only the first", value, "features will be considered, according to the sorting criterion.")
 				
 	valueTrans = True
 			
@@ -75,19 +87,26 @@ def main(**kwargs):
 
 	## DIALOG to choose joints based on Entropy
 	import gui_sort
-	print("browse_filebrowse_filebrowse_file",browse_file)
-	valueSort = gui_sort.main(input_file=browse_file)
+	# sorting_args = {'input_file': browse_file, 'file_source': 'pyAudioAnalysis'} 
+	valueSort = gui_sort.main(input_file=browse_file,
+			   file_source=file_source,
+			   sort_criterion=sort_criterion,
+			   pickedValues=pickedValues)
+	# valueSort = gui_sort.main(sorting_args)
 	if valueSort == None:
 		valueSort = True	#default value if the dialog is closed prematurely
 	print("Picked joints based on:", valueSort[0])
 	pick_surname = str(valueSort[2])+str(len(valueSort[1]))
-
+	
 	# print("valueSort[0]",valueSort[0])
 	picked_cols = valueSort[1]
 	print("picked_cols", picked_cols)
 
 	type_of_input = valueSort[3]                # MediaPipe, pyAudioAnalysis
 	print("type_of_input", type_of_input)
+
+	pickedValues = valueSort[4]
+	# print("pickedValues!!", pickedValues)
 
 	col_names = [] # columns to be kept in the dataframe
 	if type_of_input == 'MediaPipe':
@@ -224,7 +243,7 @@ def main(**kwargs):
 
 	# output
 	print("Successfully exported file as",output_filename)
-	return output_filename
+	return (output_filename, pickedValues)
 
 
 
