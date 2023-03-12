@@ -6,6 +6,7 @@ import sys
 from easygui import *
 import os
 import statistics as stats
+from sklearn.utils import shuffle
 
 def pandas_entropy(column, base=None):
     vc = pd.Series(column).value_counts(normalize=True, sort=False)
@@ -63,10 +64,8 @@ def main(**kwargs):
                 x = line[:-1]
                 joint_names.append(x)
 
-
-    sort_choices = ["leave it raw", "Sort by Entropy", "Sort by standard Deviation", "Sort by Smoothness"]
-
     # CHOOSE HOW TO PICK THE FEATURES
+    sort_choices = ["leave it raw", "Sort by Entropy", "Sort by standard Deviation", "Sort by Smoothness", "Random"]
     # sort_choices = ["leave it raw", "Sort by Entropy", "Sort by standard Deviation", "Sort by Smoothness"]
     sort_output = choicebox("Choose how to sort the features", "Sort Features", sort_choices)
     # print("sort_output",sort_output)
@@ -78,7 +77,8 @@ def main(**kwargs):
     ## Create RESULTS dataframe
     results = pd.DataFrame()
 
-    if type_of_input == input_types[0]:
+    if type_of_input == input_types[0]: 
+        #print("Mediapipe INPUT")
 
         csv_table=pd.read_table(input_file, header=0, sep=',')
 
@@ -89,6 +89,7 @@ def main(**kwargs):
         print("total_features:", total_features)
 
         ## Statistical analysis on every joint
+        tmp = []        # initialize list
         joint_id = 0
         while (joint_id < total_features):
             x_coor = csv_table['x'+str(joint_id)]
@@ -101,7 +102,7 @@ def main(**kwargs):
                 stats_y = pandas_entropy(y_coor)
                 stats_z = pandas_entropy(z_coor)
 
-            elif sort_output == sort_choices[2]: ## Slope
+            elif sort_output == sort_choices[2] or sort_output == sort_choices[4]: ## Slope
                 dx = 0.5
                 stats_x = sum(diff(x_coor)/dx)
                 stats_y = sum(diff(y_coor)/dx)
@@ -111,23 +112,33 @@ def main(**kwargs):
                 stats_x = stats.stdev(diff(x_coor))/abs(stats.mean(diff(x_coor)))
                 stats_y = stats.stdev(diff(y_coor))/abs(stats.mean(diff(y_coor)))
                 stats_z = stats.stdev(diff(z_coor))/abs(stats.mean(diff(z_coor)))
+            
+            # elif sort_output == sort_choices[4]:
+            #     dx = 0.5
+            #     stats_x = sum(diff(x_coor)/dx)
+            #     stats_y = float(y_coor)
+            #     stats_z = float(z_coor)
 
             stats_combined = stats_x + stats_y + stats_z
             joint = joint_names[joint_id]
 
-            new_row = {'x':stats_x, 'y':stats_y, 'z':stats_z, 'COMBI':stats_combined, 'id':int(joint_id), 'JOINT':joint}
-            results = results.append(new_row, ignore_index=True)
+            #new_row = {'x':stats_x, 'y':stats_y, 'z':stats_z, 'COMBI':stats_combined, 'id':int(joint_id), 'JOINT':joint}
+            tmp.append({'x':stats_x, 'y':stats_y, 'z':stats_z, 'COMBI':stats_combined, 'id':int(joint_id), 'JOINT':joint})
+            #results = results.append(new_row, ignore_index=True)
 
             joint_id = joint_id + 1
 
+        results = pd.concat([results, pd.DataFrame(tmp)], axis=0, ignore_index=True)      # concatenate after loop
+        print(results)
         sorted_results = results.sort_values('COMBI', ascending=False)
-        print(sorted_results)
+        print("Results:")
+        print(sorted_results) 
 
         col_list = sorted_results["id"].values.tolist()
         sorted_features = sorted_results["JOINT"].values.tolist()
 
-    elif type_of_input == input_types[1]:
-        # print(" Audio features!")
+    elif type_of_input == input_types[1]: 
+        # print("pyAudioAnalysis INPUT")
 
         csv_table=pd.read_table(input_file, header=0, sep=',')
 
@@ -166,11 +177,11 @@ def main(**kwargs):
             if sort_output == sort_choices[1]: ## Entropy
                 stats_v = pandas_entropy(feature_col)
 
-            elif sort_output == sort_choices[2]: ## Slope
+            elif sort_output == sort_choices[2]: ## Slope, Standard deviation
                 dx = 0.5
                 stats_v = sum(diff(feature_col)/dx)
 
-            elif sort_output == sort_choices[3]:
+            elif sort_output == sort_choices[3]: ## Sort by Smoothness
                 stats_v = stats.stdev(diff(feature_col))/abs(stats.mean(diff(feature_col)))
 
             # print(feature_id, headers_list[feature_id], stats_v, joint_names[feature_id])
@@ -189,8 +200,12 @@ def main(**kwargs):
         # print(len(joint_names))
         # exit()
 
-
-        sorted_results = results.sort_values('COMBI', ascending=False)
+        if sort_output == sort_choices[4]: ## Random
+            print("random!")
+            sorted_results = shuffle(results)
+        else:
+            sorted_results = results.sort_values('COMBI', ascending=False)
+        
         print(sorted_results)
 
         col_list = sorted_results["id"].values.tolist()

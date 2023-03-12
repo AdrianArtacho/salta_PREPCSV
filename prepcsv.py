@@ -229,4 +229,5 @@ def main(**kwargs):
 
 
 if __name__ == '__main__':
-    main(sys.argv)
+    # main(sys.argv)
+	main()
