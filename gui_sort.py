@@ -113,6 +113,7 @@ def main(**kwargs):
                 stats_x = pandas_entropy(x_coor)
                 stats_y = pandas_entropy(y_coor)
                 stats_z = pandas_entropy(z_coor)
+                # stats = pandas_entropy(np.sqrt(x_coor^2+y_coor^2+z_coor^2)) ### HERE!
 
             elif sort_output == sort_choices[2] or sort_output == sort_choices[4]: ## Slope
                 dx = 0.5
