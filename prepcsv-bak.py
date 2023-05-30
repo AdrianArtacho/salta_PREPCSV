@@ -64,7 +64,7 @@ def main(**kwargs):
 	## DIALOG to choose source file
 	if browsing:
 		import gui_abstractions.gui_choosefile as gui_choosefile
-		browse_file = gui_choosefile.main(["Choose source (.csv) file", "/pyAudioAnalysis/pyAudioAnalysis/", ".csv"])
+		browse_file = gui_choosefile.main(["Choose source (.csv) file", "input", ".csv"])
 
 	else:	## DUMMY input
 		# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/benet.wav_st.csv'
