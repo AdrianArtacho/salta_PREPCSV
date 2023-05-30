@@ -1,0 +1,260 @@
+import os
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler
+import sys
+
+
+
+def main(**kwargs):
+	# print("args:", kwargs)
+	print("KWARGS---(prepcsv)",kwargs)
+
+	##---------------------Defaults
+	browsing = True
+	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/output_benet.wav_st.csv'
+	ask_trim = True
+	valueTrim = 'noTrim'
+	ask_scale = True
+	scaleValues = True
+	ask_round = True
+	roundValues = True
+	ask_trans = True
+	valueTrans = True
+	file_source = 'ask'
+	sort_criterion = 'ask'
+	pickedValues = 'ask'
+	##----------------------------
+
+	for key, value in kwargs.items():
+		# print(key, value)
+		if key == 'browse_file':
+			# print('browse_file')
+			browsing = False
+			browse_file = value
+		elif key == 'trim_file':
+			# print('trim_file')
+			ask_trim = False		# If the argument is passed, we don't need to ask
+			if value:				# aka. 'trim_file=True'
+				valueTrim = 'Trim'	# otherwise, default is 'noTrim'
+			else:
+				valueTrim = 'noTrim'
+		elif key == 'scale_file':
+			ask_scale = False		# If argument is passed, no need to ask
+			scaleValues = value
+		elif key == 'round_file':
+			ask_round = False
+			roundValues = value
+		elif key == 'transpose_file':
+			ask_trans = False		# No need to ask, if there is an argument
+			valueTrans = value				# If the value passed is True
+		elif key == 'file_source':	# i.e. MediaPipe, pyAudioAnalysis
+			file_source = value
+		elif key == 'sort_criterion':
+			sort_criterion =  value
+			print('Entropy')
+		elif key == 'pickedValues':
+			pickedValues = value
+			# print("Only the first", value, "features will be considered, according to the sorting criterion.")
+				
+	valueTrans = True
+			
+
+
+
+	## DIALOG to choose source file
+	if browsing:
+		import gui_abstractions.gui_choosefile as gui_choosefile
+		browse_file = gui_choosefile.main(["Choose source (.csv) file", "/pyAudioAnalysis/pyAudioAnalysis/", ".csv"])
+
+	else:	## DUMMY input
+		# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/benet.wav_st.csv'
+		# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/output_benet.wav_st.csv'
+		# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
+		print("Automatically selected the following file", browse_file)
+
+	splitted_path = os.path.splitext(browse_file)
+	print("Absolute path:", splitted_path[0])
+	name_string = os.path.basename(splitted_path[0])
+	ext_string = os.path.basename(splitted_path[1])
+	print("Filename, Extension:", name_string, ext_string) 
+
+	# csv_table=pd.read_table(browse_file, header=None, sep=',', low_memory=False)
+	# csv_table=pd.read_table(browse_file, header=None, sep=',')
+	# csv_table=pd.read_table(browse_file, header=0, sep=',', skiprows=1)
+	csv_table=pd.read_table(browse_file, header=0, sep=',')
+	headers_list = csv_table.columns.values.tolist()
+
+
+	## DIALOG to choose features (joints) based on Entropy
+	import gui_sort
+	# sorting_args = {'input_file': browse_file, 'file_source': 'pyAudioAnalysis'} 
+	valueSort = gui_sort.main(input_file=browse_file,
+			   file_source=file_source,
+			   sort_criterion=sort_criterion,
+			   pickedValues=pickedValues)
+	# valueSort = gui_sort.main(sorting_args)
+	if valueSort == None:
+		valueSort = True	#default value if the dialog is closed prematurely
+	print("Picked joints based on:", valueSort[0])
+	pick_surname = str(valueSort[2])+str(len(valueSort[1]))
+	
+	# print("valueSort[0]",valueSort[0])
+	picked_cols = valueSort[1]
+	print("picked_cols", picked_cols)
+
+	type_of_input = valueSort[3]                # MediaPipe, pyAudioAnalysis
+	print("type_of_input", type_of_input)
+
+	pickedValues = valueSort[4]
+	# print("pickedValues!!", pickedValues)
+
+	col_names = [] # columns to be kept in the dataframe
+	if type_of_input == 'MediaPipe':
+		for i in picked_cols:
+			col_names.append('x'+str(int(i)))
+			col_names.append('y'+str(int(i)))
+			col_names.append('z'+str(int(i)))
+	elif type_of_input == 'pyAudioAnalysis':
+		for i in picked_cols:
+			col_names.append(headers_list[i])
+		
+		# print("pyAudioAnalysis")
+
+	print(col_names)
+	# debugger = csv_table[csv_table.columns[cols]]
+	csv_table = csv_table[col_names]
+	# print(debugger.shape)
+	# data_top = debugger.head()
+	# print(data_top)
+
+
+	## DEBUG: show state of the data
+	# csv_table.to_csv('output/'+name_string+'_picked.csv')
+
+	# exit()
+	## DIALOG to choose: trim sequence
+	if ask_trim:
+		import gui_trim
+		framerate = 30
+		valueTrim = gui_trim.main(framerate)
+		if valueTrim == None:
+			print("closed trim dialog")
+			valueTrim = True	#default value if the dialog is closed prematurely
+
+	print("valueTrim2",valueTrim)
+	if valueTrim == 'noTrim':
+		trim_surname = ''
+	else:
+		orig_len = len(csv_table.index)
+
+		print("Trimming",valueTrim[0],"frames at the beginning of the sequence...")
+		csv_table = csv_table.iloc[valueTrim[0]:]
+		trim1_len = len(csv_table.index)
+		print("(table went from",orig_len,"frames to", trim1_len, "frames)")
+
+		print("Trimming",valueTrim[1],"frames at the end of the sequence...")
+		csv_table = csv_table.iloc[:-(valueTrim[1]) , :]
+		trim2_len = len(csv_table.index)
+		print("(table went from",trim1_len,"frames to", trim2_len, "frames)")
+
+		trim_surname = '(-'+str(valueTrim[2])+'s-'+str(valueTrim[3])+'s)'
+		print(trim_surname)
+
+
+	## DIALOG to choose: Transpose dataframe?
+	if ask_trans:
+		import gui_trans
+		valueTrans = gui_trans.main('')
+		if valueTrans == None:
+			valueTrans = True	#default value if the dialog is closed prematurely
+	print("Transpose dataframe (rows x cols):", valueTrans)
+
+	# DIALOG to choose: Scale values?
+	if ask_scale:
+		import gui_scale
+		scaleValues = gui_scale.main('')
+		if scaleValues == None:
+			scaleValues = True	#default value if the dialog is closed prematurely
+	print("Scale values between -100.0 <> 100.0:", scaleValues)
+
+	# DIALOG to choose: Round values?
+	if ask_round:
+		import gui_round
+		roundValues = gui_round.main('')
+		if roundValues == None:
+			roundValues = False	#default value if the dialog is closed prematurely
+	print("Round values to neares integer:", roundValues)
+
+	#Display the first 10 rows
+	show_10droppings = csv_table.head(10)
+	print("First 10 rows of the DataFrame:")
+	print(show_10droppings)
+
+	# find maximum value of each column without skipping NaN
+	# maxPerColumn = csv_table.max(skipna=False)
+	maxPerColumn = csv_table.max(numeric_only=True, skipna=True)
+	print("maxPerColumn", maxPerColumn)
+	# maxPerColumn = csv_table.dropna().max(numeric_only=True)
+	maxValue = maxPerColumn.max()
+	print("The maximum value in the dataframe is:", maxValue)
+
+	# find minimum value of each column without skipping NaN
+	minPerColumn = csv_table.min(skipna=False)
+	minValue = minPerColumn.min()
+	print("The minimum value in the dataframe is:", minValue)
+
+	# CSV_TABLE --> PREP_TABLE
+	if scaleValues:
+		print("Scaling values...")
+		quit()
+		scaler = MinMaxScaler(feature_range=(-100.0,100.0))
+		prep_table = pd.DataFrame(scaler.fit_transform(csv_table), columns=csv_table.columns)
+		#print(prep_table)
+		scale_surname = 's'
+	else:
+		print("not scaling values!")
+		prep_table = csv_table
+		scale_surname = ''
+
+	#print("Printing prep_table:", prep_table)
+
+
+	# PREP_TABLE --> TRANSP_TABLE
+	if valueTrans:
+		# Transpose dataframe
+		print("Transposed dataframe:")
+		transp_table=prep_table.T
+		#print(output_table)
+		trans_surname = 't'
+	else:
+		transp_table=prep_table
+		trans_surname = ''
+
+	# TRANSP_TABLE --> OUTPUT_TABLE
+	if roundValues:
+		print("Rounding dataframe...")
+		rounded_table=transp_table.round(0) #???
+		output_table = rounded_table.astype('int')
+		#print(output_table)
+		round_surname = 'r'
+	else:
+		output_table=transp_table
+		round_surname = ''
+
+	#output_table = transp_table
+
+	# WRITING DATAFRAME ONTO FILE
+	output_filename = name_string+trim_surname+pick_surname+'_'+trans_surname+scale_surname+round_surname+'.csv'
+	output_table.to_csv('output/'+output_filename,index=False)
+
+	print("Printing output_table:", output_table)
+
+	# output
+	print("Successfully exported file as",output_filename)
+	return (output_filename, pickedValues)
+
+
+
+if __name__ == '__main__':
+    # main(sys.argv)
+	main()
