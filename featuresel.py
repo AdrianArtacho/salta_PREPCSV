@@ -139,7 +139,7 @@ print("shape after:", csv_table.shape)
 # quit()
 
 # WRITING DATAFRAME ONTO FILE
-output_filename = csvfilestem+'_'+'1'+'-'+str(selected_features)+'f'+'.csv'
+output_filename = csvfilestem+'_'+str(selected_features)+'f'+'.csv'
 csv_table.to_csv('fused/'+output_filename,index=False)
 
 # print("Printing output_table:", csv_table)

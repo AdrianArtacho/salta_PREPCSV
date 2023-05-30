@@ -157,7 +157,8 @@ def main(**kwargs):
                 stats_y = random()
                 stats_z = random()
 
-            stats_combined = stats_x + stats_y + stats_z ##TODO euclidean?? 
+            # stats_combined = stats_x + stats_y + stats_z ##TODO euclidean?? 
+            stats_combined = np.sqrt(stats_x^2 + stats_y^2 + stats_z^2) 
             # stats = pandas_entropy(np.sqrt(x_coor^2+y_coor^2+z_coor^2)) ### HERE!
             joint = joint_names[joint_id]
 
@@ -370,7 +371,8 @@ def main(**kwargs):
                 stats_y = random()
                 stats_z = random()
 
-            stats_combined = stats_x + stats_y + stats_z
+            # stats_combined = stats_x + stats_y + stats_z
+            stats_combined = np.sqrt(stats_x^2 + stats_y^2 + stats_z^2)
             joint = joint_names[joint_id]
 
             #new_row = {'x':stats_x, 'y':stats_y, 'z':stats_z, 'COMBI':stats_combined, 'id':int(joint_id), 'JOINT':joint}
