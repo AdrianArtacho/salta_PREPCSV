@@ -56,9 +56,8 @@ wip/
 
 # Exclude large input files
 input/*
-
-# Exclude large output files
 output/*
+fused/*
 
 # Leave out __pycache__
 __pycache__/*

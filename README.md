@@ -96,8 +96,6 @@ Make sure to set the arguments explained in that file...
 
 The idea is to select which features to process, as well as combining the features from different modalities (including an estimated weighting).
 
-
-
 ---
 
 ## Log~
