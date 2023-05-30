@@ -73,9 +73,9 @@ The number `33` states the number of features included in the preprocessing.
 The letters after that are tags for the different processes:
 
 > `t` = transposed rows x Columns
-> 
+>
 > `s` = scale between -100 < i > +100
-> 
+>
 > `r` = rounded to the closest integer
 
 ---
