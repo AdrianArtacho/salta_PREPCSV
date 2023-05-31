@@ -91,7 +91,7 @@ def main(*args):
         # print("label_percent_rounded", label_percent_rounded)
 
         feature_labels_display.append(label_name+' '+'('+str(label_percent_rounded)+'%)'+' ['+str(label_stats_rounded)+']')
-        feature_stats.append(label_stats)
+        # feature_stats.append(label_stats)
         feature_stats_total = feature_stats_total + float(label_stats)
         # print("feature_stats_total", feature_stats_total)
 
