@@ -1,3 +1,8 @@
+""" gui_sort.py 
+    Sorts the features (containing sometimes several timeseries, as in 3D coordinates)
+    according to the selected criteria. 
+"""
+
 import numpy as np
 from numpy import diff
 from math import e
@@ -11,6 +16,9 @@ from random import seed
 from random import random
 
 def pandas_entropy(column, base=None):
+    """Measures the Entropy of a whole dataseries 
+        (a column in a dataframe in our case)
+    """
     vc = pd.Series(column).value_counts(normalize=True, sort=False)
     base = e if base is None else base
     return -(vc * np.log(vc)/np.log(base)).sum()

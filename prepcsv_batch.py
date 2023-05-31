@@ -1,3 +1,7 @@
+""" prepcsv.batch.py
+        attempt to process multiple files (with prepcsv.py) at once.
+"""
+
 import prepcsv
 
 scan_through_feature_sets = True

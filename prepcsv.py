@@ -1,3 +1,10 @@
+""" prepcsv.py
+	Main script.
+	It takes .csv files from a number of different cature methods,
+	and prepares them to be usable by the TMM segmentation algorithm.
+"""
+
+
 import os
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
