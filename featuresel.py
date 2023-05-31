@@ -1,18 +1,32 @@
+""" featuresel.py
+    Script foe manual selection of the features
+    (as sorted previously by the main script)
+"""
+
 import pandas as pd
 import gui_abstractions.gui_choosefile as gui_choosefile
 import gui_abstractions.gui_list_inout as gui_list_inout
 import pathlib
 
-def main():
+def main(*args):
+    print("the amount of *args inputted is:", len(args),"(",args,")")
+    ## browse_file, featurenum
     ## Default values
     sort_criteria = "Smoothness"
     input_source = "MediaPipe"
     bundle_size = 3
 
-
-    browse_file = gui_choosefile.main(["Press TAB", 
+    if len(args) == 0:      # Meaning it was run from the terminal
+        # print("browse!")
+        browse_file = gui_choosefile.main(["Press TAB", 
                                     "output", 
                                     ".csv"])
+    else:                   # Meaning it was called from featuresets.py
+        print("whole sets!", args[0], args[1], args[2])
+        browse_file = args[0]
+    # browse_file = gui_choosefile.main(["Press TAB", 
+    #                                 "output", 
+    #                                 ".csv"])
     print(browse_file)
     csvfilepath = pathlib.Path(browse_file)
     csvfilestem = csvfilepath.stem
@@ -116,17 +130,24 @@ def main():
         "Grouped in bundles of", bundle_size, "rows.",
         "Total:", bundled_features, "bundles")
 
-    dummy_percentage = 25
-    percentage = dummy_percentage
-    suggested_number = int(bundled_features*percentage/100)
-    print("suggested number", suggested_number)
+    if len(args) == 0:
+        # print("gui!")
+        dummy_percentage = 25
+        percentage = dummy_percentage
+        suggested_number = int(bundled_features*percentage/100)
+        print("suggested number", suggested_number)
 
-    selected_features = gui_list_inout.main("Select feature(s)", #title of the dialog
-                                            bundled_features,      #Max value of the slider
-                                            suggested_number,    #initial value ofthe slider
-                                            feature_labels_display, #list of features
-                                            'Use the slider to filter features...',           #Dialogue text
-                                            sort_criteria)        #sort criterion
+        selected_features = gui_list_inout.main("Select feature(s)", #title of the dialog
+                                                bundled_features,      #Max value of the slider
+                                                suggested_number,    #initial value ofthe slider
+                                                feature_labels_display, #list of features
+                                                'Use the slider to filter features...',           #Dialogue text
+                                                sort_criteria)        #sort criterion
+        # print("selected_features", selected_features)
+    else:
+        # print("no gui!")
+        selected_features = args[1]
+
     print("selected_features", selected_features)
 
     ## dropping ROWS accordingly
@@ -141,7 +162,8 @@ def main():
 
     # WRITING DATAFRAME ONTO FILE
     output_filename = csvfilestem+'_'+str(selected_features)+'f'+'.csv'
-    csv_table.to_csv('fused/'+output_filename,index=False)
+    # csv_table.to_csv('fused/'+output_filename,index=False)
+    csv_table.to_csv(args[2]+'/'+output_filename,index=False)
 
     # print("Printing output_table:", csv_table)
 
