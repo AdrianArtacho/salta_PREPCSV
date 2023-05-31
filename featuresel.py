@@ -66,7 +66,7 @@ def main(*args):
                 feature_labels.append(x)
     # print(feature_labels)
 
-    feature_stats = [] ##???
+    # feature_stats = [] ##???
     feature_stats_total = 0.0
     for label in feature_labels:
         splitted_label = label.split(' ')
