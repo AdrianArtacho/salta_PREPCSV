@@ -2,6 +2,8 @@
 
 The MATLAB implementation requires a 'dataframe' with values between -100 and 100 (scaled), with columns representing the frames (transposed). It might also be beneficial to round values to closer intege to save memory (the latter point might need deep reworkings of the Matlab code to effectively save disk space).
 
+This module takes in different inut formats (see below) as .csv files, and yields a preprocessed .csv fil that TMM can make sense of.
+
 ---
 
 ## Installation
@@ -53,7 +55,11 @@ Choose whether to transpose Rows and Columns (necessary for the TMM method):
 
 ![transpose](images/transpose.png)
 
+
+
 Choose whether to scale the values in the dataframe...
+
+
 ![scale](images/scale.png)
 
 Choose whether or not to round values to the closest integer (to save space):
@@ -62,7 +68,9 @@ Choose whether or not to round values to the closest integer (to save space):
 
 The file will be savedin the `/output` folder with a name derived from the original file (e.g. `Damiansolo_piped.csv` name as follows:
 
-`Original_file_name`+`E`+`33`+`_tsr`
+> `Original_file_name`+`E`+`33`+`_tsr`
+
+
 
 The letter `E` refers to the soring criterium (Entropy)
 
@@ -73,9 +81,9 @@ The number `33` states the number of features included in the preprocessing.
 The letters after that are tags for the different processes:
 
 > `t` = transposed rows x Columns
->
+> 
 > `s` = scale between -100 < i > +100
->
+> 
 > `r` = rounded to the closest integer
 
 ---
