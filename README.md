@@ -24,7 +24,13 @@ Go to terminal and activate [virtual environment](../../../../+workflow/+Coding.
 source .venv/bin/activate
 ```
 
-Run main script `prepcsv.py`
+If the column names are malformed, run this little script to name them as needed:
+
+```python
+python columnshack.py
+```
+
+Them, you are ready to run the main script `prepcsv.py`
 
 ```python
 python prepcsv.py
@@ -55,10 +61,7 @@ Choose whether to transpose Rows and Columns (necessary for the TMM method):
 
 ![transpose](images/transpose.png)
 
-
-
 Choose whether to scale the values in the dataframe...
-
 
 ![scale](images/scale.png)
 
@@ -69,8 +72,6 @@ Choose whether or not to round values to the closest integer (to save space):
 The file will be savedin the `/output` folder with a name derived from the original file (e.g. `Damiansolo_piped.csv` name as follows:
 
 > `Original_file_name`+`E`+`33`+`_tsr`
-
-
 
 The letter `E` refers to the soring criterium (Entropy)
 
@@ -117,6 +118,35 @@ Columns have mixed types. Specify dtype option on import or set low_memory=False
 ```
 
 I found the solution [here](https://www.roelpeters.be/solved-dtypewarning-columns-have-mixed-types-specify-dtype-option-on-import-or-set-low-memory-in-pandas/).
+
+---
+
+#### New issue
+
+Nely (2023) encountered issue:
+
+```python
+raise KeyError(key) from err
+KeyError: 'x0'
+```
+
+Is this specific to a sort criterium?
+
+> nope
+
+What does the error `raise KeyError(key) from err`  mean?
+
+>  trying to access a key that isn’t in a [dictionary](https://realpython.com/python-dicts/) (`dict`).
+
+Follow the exception lines...
+
+> gui_sort.py | 134
+
+Let's compare working mediapipe files, with the one that we're struggling with:
+
+> 
+
+
 
 ---
 
