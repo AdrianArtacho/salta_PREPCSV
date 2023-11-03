@@ -6,12 +6,21 @@
 import pandas as pd
 import os
 
+import gui_abstractions.gui_menu as gui_menu
+input_path_options = ['input', '../data/csv']
+where_to_look = gui_menu.main(input_path_options, 
+                              "Where should we look for input files?", 
+                              "Input path", 
+                              default_option=0, 
+                              font=('Arial Bold', 14))
+print("where_to_look:", where_to_look, type(where_to_look))
+# exit()
 
 # if it is in a nested folder 'gui_abstractions/''
 import gui_abstractions.gui_choosefile as gui_choosefile
 
-params_title = "The title of the GUI dialog window"
-params_initbrowser = "input"
+params_title = "INPUT .csv files"
+params_initbrowser = where_to_look
 params_extensions = ".csv"
 inputfile = gui_choosefile.main([params_title, params_initbrowser, params_extensions])
 print("renaming csv column names of:", inputfile)

@@ -27,7 +27,7 @@ source .venv/bin/activate
 If the column names are malformed, run this little script to name them as needed:
 
 ```python
-python columnshack.py
+python FILTERED.py
 ```
 
 Them, you are ready to run the main script `prepcsv.py`
