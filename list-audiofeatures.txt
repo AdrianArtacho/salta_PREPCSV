@@ -66,4 +66,3 @@ d_Chroma_Vector_10
 d_Chroma_Vector_11
 d_Chroma_Vector_12
 d_Chroma_Deviation
-...

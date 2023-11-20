@@ -194,9 +194,11 @@ def main(**kwargs):
         # print("pyAudioAnalysis INPUT")
 
         csv_table=pd.read_table(input_file, header=0, sep=',')
+        print(csv_table.head())
+        # exit()
 
         total_shape = csv_table.shape
-        total_features = total_shape[1]
+        total_features = total_shape[1] - 2     # Exclude the index column at the beginning, and the 'time' column in the end
         total_frames = total_shape[0]
         print("Total audio features are", total_features)
         print("Total number of frames is", total_frames)
@@ -220,9 +222,13 @@ def main(**kwargs):
         print("while", feature_id, "is < than", total_features)
         # exit()
 
-        print("number of JOINT NAMES", len(joint_names))
+        print("number of AUDIO FEATURES", total_features)
+        print(total_features)
+        # exit()
         print("SORT _ OUTPUT !!", sort_output)
         tmp = []        # initialize list
+        print("total_features:", total_features)
+        # exit()
         while (feature_id < total_features):
             # print(feature_id, headers_list[feature_id])
 
@@ -247,14 +253,20 @@ def main(**kwargs):
             # print(feature_id, headers_list[feature_id], stats_v, joint_names[feature_id])
             print(feature_id, headers_list[feature_id], stats_v)
 
+            print("feature_id:", feature_id)
+            print("len joint_names:", len(joint_names))
+
             stats_combined = stats_v
             joint = joint_names[feature_id]
+
+            print("joint:", joint, type(joint))
+            print("stats_combined:", stats_combined, type(stats_combined))
 
             # new_row = {'COMBI':stats_combined, 'id':int(feature_id), 'JOINT':joint}
             tmp.append({'COMBI':stats_combined, 
                         'id':int(feature_id), 
                         'JOINT':joint,
-                        'JOINT+COMBI':joint+' '+stats_combined})
+                        'JOINT+COMBI':joint+' '+str(stats_combined)})
             # results = results.append(new_row, ignore_index=True)
 
             feature_id = feature_id + 1

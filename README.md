@@ -33,7 +33,7 @@ python FILTERED.py
 Them, you are ready to run the main script `prepcsv.py`
 
 ```python
-python prepcsv.py
+python PREPCSV.py
 # preprocess.py used to work as well (backup)
 ```
 
@@ -146,11 +146,10 @@ Let's compare working mediapipe files, with the one that we're struggling with:
 
 > 
 
-
-
 ---
 
 ## To-Do
 
-* fix the deprecation warning concerning append (use concat instead). Solution documented in *+coding.md*.
-* the Choose source dialogue (I believe is part  of the `gui_abstractions`) should go straigt to the choosing interface, without first asking me to confirm the folder...
+- For the PyAudioAnalysis features, the text file accompanyibg the csv output, has a different neme (!) like one less number!
+
+- 
