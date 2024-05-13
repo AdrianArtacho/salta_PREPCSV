@@ -3,7 +3,7 @@ from easygui import *
 import sys
 
 def main(args):
-    buttons = ["Scale values", "leave values untouched"]
+    buttons = ["SCALE VALUES", "leave values untouched"]
     Value = boolbox("Would you scale all values in the dataframe?", "Scale", buttons)
     return Value
 

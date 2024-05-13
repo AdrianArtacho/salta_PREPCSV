@@ -4,7 +4,7 @@ import sys
 
 def main(framerate):
     print("framerate is", framerate, "fps.")
-    buttons = ["Trim sequence", "Do NOT trim"]
+    buttons = ["Trim sequence", "DO NOT TRIM"]
     ValueBool = boolbox("Would you like trim the seconds at the beginning and the end of the sequence?", "Trim", buttons)
     # return Value
 

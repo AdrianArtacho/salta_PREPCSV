@@ -1,8 +1,8 @@
 # Pre-Process CSV
 
-The MATLAB implementation requires a 'dataframe' with values between -100 and 100 (scaled), with columns representing the frames (transposed). It might also be beneficial to round values to closer intege to save memory (the latter point might need deep reworkings of the Matlab code to effectively save disk space).
+The MATLAB implementation requires a 'dataframe' with values between -100 and 100 (scaled), with columns representing the frames (transposed). It might also be beneficial to round values to the closer integer to save memory (the latter might need deep reworkings of the Matlab code to effectively save disk space).
 
-This module takes in different inut formats (see below) as .csv files, and yields a preprocessed .csv fil that TMM can make sense of.
+This module takes in different inut formats (see below) as `.csv` files, and yields a preprocessed .csv fil that TMM can make sense of.
 
 ---
 
