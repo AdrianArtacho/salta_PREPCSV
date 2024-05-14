@@ -71,3 +71,6 @@ gui_abstractions/__pycache__/*
 # Ignore (do not sync) the WIP folder
 wip/*
 wip
+
+# Ignore .zip
+*.zip
