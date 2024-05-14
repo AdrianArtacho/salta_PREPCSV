@@ -5,7 +5,7 @@
 """
 
 import pandas as pd
-import gui_abstractions.gui_choosefile as gui_choosefile
+import gui.gui_choosefile as gui_choosefile
 import pathlib
 import sort_graph
 

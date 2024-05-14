@@ -6,7 +6,7 @@
 import pandas as pd
 import os
 
-import gui_abstractions.gui_menu as gui_menu
+import gui.gui_menu as gui_menu
 input_path_options = ['input', '../data/csv']
 where_to_look = gui_menu.main(input_path_options, 
                               "Where should we look for input files?", 
@@ -17,7 +17,7 @@ print("where_to_look:", where_to_look, type(where_to_look))
 # exit()
 
 # if it is in a nested folder 'gui_abstractions/''
-import gui_abstractions.gui_choosefile as gui_choosefile
+import gui.gui_choosefile as gui_choosefile
 
 params_title = "INPUT .csv files"
 params_initbrowser = where_to_look

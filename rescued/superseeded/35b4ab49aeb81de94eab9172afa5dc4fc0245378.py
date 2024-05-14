@@ -1,6 +1,6 @@
 import pandas as pd
-import gui_abstractions.gui_choosefile as gui_choosefile
-import gui_abstractions.gui_list_inout as gui_list_inout
+import gui.gui_choosefile as gui_choosefile
+import gui.gui_list_inout as gui_list_inout
 import pathlib
 
 ## Default values
