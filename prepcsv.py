@@ -12,6 +12,7 @@ import gui.gui_choosefile as gui_choosefile
 import sys
 import gui_sort
 import gui_trim
+import pyt.paths.parse_path as parse_path
 
 
 
@@ -82,11 +83,14 @@ def main(**kwargs):
 		# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
 		print("Automatically selected the following file", browse_file)
 
-	splitted_path = os.path.splitext(browse_file)
-	print("Absolute path:", splitted_path[0])
-	name_string = os.path.basename(splitted_path[0])
-	ext_string = os.path.basename(splitted_path[1])
-	print("Filename, Extension:", name_string, ext_string) 
+	name_string, ext_string = parse_path.main(browse_file, verbose=True)
+	# exit()
+
+	# splitted_path = os.path.splitext(browse_file)
+	# print("Absolute path:", splitted_path[0])
+	# name_string = os.path.basename(splitted_path[0])
+	# ext_string = os.path.basename(splitted_path[1])
+	# print("Filename, Extension:", name_string, ext_string) 
 
 	# csv_table=pd.read_table(browse_file, header=None, sep=',', low_memory=False)
 	# csv_table=pd.read_table(browse_file, header=None, sep=',')
@@ -94,20 +98,32 @@ def main(**kwargs):
 	csv_table=pd.read_table(browse_file, header=0, sep=',')
 	headers_list = csv_table.columns.values.tolist()
 
-
+	print(csv_table.head())
+	# exit()
 	## DIALOG to choose features (joints) based on Entropy
 	
+	input_types = ["MediaPipe", 			#0
+                   "pyAudioAnalysis", 		#1
+                   "VICON.csv",				#2
+                   "SOMI-1"]				#3
+
 	# sorting_args = {'input_file': browse_file, 'file_source': 'pyAudioAnalysis'} 
 	valueSort = gui_sort.main(input_file=browse_file,
 			   file_source=file_source,
 			   sort_criterion=sort_criterion,
-			   pickedValues=pickedValues)
+			   pickedValues=pickedValues,
+			   input_types=input_types)
+	
+	print(valueSort)
+	# exit()
 	# valueSort = gui_sort.main(sorting_args)
 	if valueSort == None:
 		valueSort = True	#default value if the dialog is closed prematurely
 	print("Picked joints based on:", valueSort[0])
 	pick_surname = str(valueSort[2])+str(len(valueSort[1]))
 	
+	print(pick_surname)
+	# exit()
 	# print("valueSort[0]",valueSort[0])
 	picked_cols = valueSort[1]
 	print("picked_cols", picked_cols)
@@ -119,16 +135,16 @@ def main(**kwargs):
 	# print("pickedValues!!", pickedValues)
 
 	col_names = [] # columns to be kept in the dataframe
-	if type_of_input == 'MediaPipe': ## or type_of_input == 'VICON.csv':
+	if type_of_input == input_types[0]: ## 'Mediapipe' ## or type_of_input == 'VICON.csv':
 		for i in picked_cols:
 			col_names.append('x'+str(int(i)))
 			col_names.append('y'+str(int(i)))
 			col_names.append('z'+str(int(i)))
-	elif type_of_input == 'pyAudioAnalysis':
+	elif type_of_input == input_types[1]:		#  'pyAudioAnalysis'
 		for i in picked_cols:
 			col_names.append(headers_list[i])
-	elif type_of_input == 'VICON.csv':
-		print("VICON")
+	elif type_of_input == input_types[2]:			# 'VICON.csv'
+		print(input_types[2])
 		
 		### THIS DROPS THE FIRST 2 COLUMNS
 		csv_table.drop(csv_table.columns[[0, 1]], axis=1, inplace=True)
@@ -184,10 +200,16 @@ def main(**kwargs):
 		print("First 10 rows of the DataFrame:")
 		print(show_droppings)
 		# quit()
-		
+
+	elif type_of_input == input_types[3]:			# 'SOMI-1'
+		print(input_types[3])
+		for i in picked_cols:
+			col_names.append(headers_list[i])
+		# exit()
 
 
 	print(col_names)
+	# exit()
 	# debugger = csv_table[csv_table.columns[cols]]
 	csv_table = csv_table[col_names]
 	# print(debugger.shape)
@@ -284,7 +306,7 @@ def main(**kwargs):
 
 	print("head!")
 	print(csv_table.head())
-	exit()
+	# exit()
 	# CSV_TABLE --> PREP_TABLE
 	if scaleValues:
 		print("Scaling values...")
@@ -300,7 +322,7 @@ def main(**kwargs):
 
 
 	#print("Printing prep_table:", prep_table)
-	exit()
+	# exit()
 
 	# PREP_TABLE --> TRANSP_TABLE
 	if valueTrans:

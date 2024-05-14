@@ -53,20 +53,10 @@ def main(**kwargs):
             else:
                 askgui_pickedValues = False
                 pickedValues = value
+        elif key == 'input_types':
+            input_types = value
 
-    # print(input_file)
-    # exit()
-    
-    # 'file_source': 'pyAudioAnalysis', 'sort_criterion': 'Entropy', 'sort_picked': 19
-
-    ## DUMMY input
-    # input_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
-    # input_file = args
-
-    input_types = ["MediaPipe", 
-                   "pyAudioAnalysis", 
-                   "VICON.csv",
-                   "SOMI-1"]
+    # input_types = ["MediaPipe", "pyAudioAnalysis", "VICON.csv", "SOMI-1"]
     
     if askgui_type_of_input:
         type_of_input = choicebox("What is the source of the input data?", "Input type", input_types)
