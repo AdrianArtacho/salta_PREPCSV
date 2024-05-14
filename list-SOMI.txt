@@ -1,7 +1,7 @@
-CC16
-CC17
-CC18
-CC19
-CC20
-CC21
-CC22
+TiltX
+TiltY
+TiltZ
+AccelX
+AccelY
+AccelZ
+Activity

@@ -2,6 +2,8 @@ import pandas as pd
 import gui.gui_browse as gui_browse
 import json
 import os
+import pyt.paths.parse_path as parse_path
+import gui.gui_enterstring as gui_enterstring
 
 def extract_time_from_json(json_file_path, verbose=False):
     try:
@@ -28,19 +30,19 @@ def extract_time_from_json(json_file_path, verbose=False):
         return None
 
 
-def path_parsing(file_path):
-    # file_path = 'data/gesturetest.csv'
-    file_name_with_extension = os.path.basename(file_path)
-    file_name_without_extension = os.path.splitext(file_name_with_extension)[0]
-    file_extension = os.path.splitext(file_name_with_extension)[1]
-    return file_name_without_extension, file_extension
+# def path_parsing(file_path):
+#     # file_path = 'data/gesturetest.csv'
+#     file_name_with_extension = os.path.basename(file_path)
+#     file_name_without_extension = os.path.splitext(file_name_with_extension)[0]
+#     file_extension = os.path.splitext(file_name_with_extension)[1]
+#     return file_name_without_extension, file_extension
 
 
 def main(input_csv,
          outout_folder= 'input',
          verbose=False):
     
-    fname_only, fext_only = path_parsing(input_csv)
+    fname_only, fext_only = parse_path.main(input_csv)
     if verbose:
         print(fname_only, fext_only)
 
@@ -53,16 +55,28 @@ def main(input_csv,
             size=(40,20),
             verbose=False)
 
-    if verbose:
-        print("json_path", json_file_path)
+    if json_file_path is None:
+        print("efwefwef")
+        entered_seconds = gui_enterstring.main("text_explanation", "text_enter", "text_window",
+                                               font = ("Arial", 16), default_text='',
+                                               verbose=False)
+        
+        time_value  = float(entered_seconds)
+        print("entered_seconds:", entered_seconds)
+        # exit()
+    else:
+        if verbose:
+            print("json_path", json_file_path)
 
-    # Example usage:
-    # json_file_path = 'input/exp9f-E_metadata.json'
-    time_value = extract_time_from_json(json_file_path, verbose=verbose)
+    # exit()
+        # Example usage:
+        # json_file_path = 'input/exp9f-E_metadata.json'
+        time_value = extract_time_from_json(json_file_path, verbose=verbose)
 
-    if verbose:
-        print("Time value extracted from JSON file:", time_value)
+        if verbose:
+            print("Time value extracted from JSON file:", time_value)
 
+    print("time_value:", time_value)
     # exit()
 
     # Add index column

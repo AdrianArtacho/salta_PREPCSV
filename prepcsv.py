@@ -105,7 +105,8 @@ def main(**kwargs):
 	input_types = ["MediaPipe", 			#0
                    "pyAudioAnalysis", 		#1
                    "VICON.csv",				#2
-                   "SOMI-1"]				#3
+                   "SOMI-1",				#3
+				   "midistream"]			#4
 
 	# sorting_args = {'input_file': browse_file, 'file_source': 'pyAudioAnalysis'} 
 	valueSort = gui_sort.main(input_file=browse_file,
@@ -128,7 +129,7 @@ def main(**kwargs):
 	picked_cols = valueSort[1]
 	print("picked_cols", picked_cols)
 
-	type_of_input = valueSort[3]                # MediaPipe, pyAudioAnalysis
+	type_of_input = valueSort[3]                # MediaPipe, pyAudioAnalysis, etc...
 	print("type_of_input", type_of_input)
 
 	pickedValues = valueSort[4]
@@ -206,7 +207,10 @@ def main(**kwargs):
 		for i in picked_cols:
 			col_names.append(headers_list[i])
 		# exit()
-
+	elif type_of_input == input_types[4]:			# 'midistream'
+		print(input_types[4])
+		for i in picked_cols:
+			col_names.append(headers_list[i])
 
 	print(col_names)
 	# exit()
