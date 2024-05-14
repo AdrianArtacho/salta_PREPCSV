@@ -10,6 +10,8 @@ import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 import gui.gui_choosefile as gui_choosefile
 import sys
+import gui_sort
+import gui_trim
 
 
 
@@ -94,7 +96,7 @@ def main(**kwargs):
 
 
 	## DIALOG to choose features (joints) based on Entropy
-	import gui_sort
+	
 	# sorting_args = {'input_file': browse_file, 'file_source': 'pyAudioAnalysis'} 
 	valueSort = gui_sort.main(input_file=browse_file,
 			   file_source=file_source,
@@ -203,7 +205,7 @@ def main(**kwargs):
 	# exit()
 	## DIALOG to choose: trim sequence
 	if ask_trim:
-		import gui_trim
+		
 		framerate = 30
 		valueTrim = gui_trim.main(framerate)
 		if valueTrim == None:
@@ -261,6 +263,9 @@ def main(**kwargs):
 	show_10droppings = csv_table.head(10)
 	print("First 10 rows of the DataFrame:")
 	print(show_10droppings)
+
+	print("wewfwfqef")
+	print(csv_table.head())
 	# exit()
 
 	# find maximum value of each column without skipping NaN
@@ -277,6 +282,7 @@ def main(**kwargs):
 	minValue = minPerColumn.min()
 	print("The minimum value in the dataframe is:", minValue)
 
+	print("head!")
 	print(csv_table.head())
 	exit()
 	# CSV_TABLE --> PREP_TABLE

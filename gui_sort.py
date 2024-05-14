@@ -458,6 +458,7 @@ def main(**kwargs):
         headers_list = csv_table.columns.values.tolist()
 
         print("len of headers list", len(headers_list))
+        # exit()
 
         ## Statistical analysis on every IMU feature
         feature_id = 1  # where to start
@@ -512,9 +513,12 @@ def main(**kwargs):
             # results = results.append(new_row, ignore_index=True)
 
             feature_id = feature_id + 1
-            
+        
+        # exit()
         results = pd.concat([results, pd.DataFrame(tmp)], axis=0, ignore_index=True)      # concatenate after loop
         
+        print(results.head())
+
         # print(joint_names)
         # print(len(joint_names))
         # exit()
@@ -525,7 +529,8 @@ def main(**kwargs):
         else:
             sorted_results = results.sort_values('COMBI', ascending=False)
         
-        print(sorted_results)
+        print(sorted_results.head())
+        # exit()
 
         col_list = sorted_results["id"].values.tolist()
         sorted_features = sorted_results["JOINT"].values.tolist()
@@ -538,10 +543,14 @@ def main(**kwargs):
                 +". Pick the number of features (sorted by expressiveness) you want to include in the data:")
         pickedValues = enterbox(text, "Pick features", total_features)
 
+    # exit()
+
     if pickedValues == 'all':
         pickedValues = total_features
     print("The number of picked features is", pickedValues)
     
+
+    # exit()
 
     ## Write joint order as .TXT
     filename_orig = input_file.split(os.sep)[-1]
@@ -556,6 +565,8 @@ def main(**kwargs):
     file.writelines('>sort '+defining_word + '\n')
     file.writelines('>bundle '+str(grouping) + '\n')
     file.close()
+
+    print("joint order saved in ",filename_write)
 
     picked_list = col_list[:int(pickedValues)]
     print("Focusing on:", sorted_features[:int(pickedValues)])
