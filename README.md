@@ -39,35 +39,35 @@ python PREPCSV.py
 
 Choose source `.csv` file from the `/input` folder.
 
-![choose-source](images/prepc_choose-source.png)
+![choose-source](doc/images/prepc_choose-source.png)
 
 Select the input type:
 
-![input-type](images/prepc_input-type.png)
+![input-type](doc/images/prepc_input-type.png)
 
 Select how to sort the features:
 
-![sort-features](images/prepc_sort-features.png)
+![sort-features](doc/images/prepc_sort-features.png)
 
 Pick number of features to be extracted...
 
-![pick-features](images/prepc_pick-features.png)
+![pick-features](doc/images/prepc_pick-features.png)
 
 Choose whether to trim the seconds at the beginning or the end of the sequence:
 
-![trim](images/prepc_trim.png)
+![trim](doc/images/prepc_trim.png)
 
 Choose whether to transpose Rows and Columns (necessary for the TMM method):
 
-![transpose](images/prepc_transpose.png)
+![transpose](doc/images/prepc_transpose.png)
 
 Choose whether to scale the values in the dataframe...
 
-![scale](images/prepc_scale.png)
+![scale](doc/images/prepc_scale.png)
 
 Choose whether or not to round values to the closest integer (to save space):
 
-![round-values](images/prepc_round-values.png)
+![round-values](doc/images/prepc_round-values.png)
 
 The file will be savedin the `/output` folder with a name derived from the original file (e.g. `Damiansolo_piped.csv` name as follows:
 
