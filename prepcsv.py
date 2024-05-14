@@ -8,6 +8,7 @@
 import os
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
+import gui.gui_choosefile as gui_choosefile
 import sys
 
 
@@ -70,7 +71,6 @@ def main(**kwargs):
 
 	## DIALOG to choose source file
 	if browsing:
-		import gui.gui_choosefile as gui_choosefile
 		browse_file = gui_choosefile.main(["Choose source (.csv) file", "input", ".csv"])
 		# browse_file = gui_choosefile.main(["Choose source (.csv) file", "/Users/artacho/Work/Dissertation/CODE/salta/prepcsv/input", ".csv"])
 
@@ -229,7 +229,7 @@ def main(**kwargs):
 		trim_surname = '(-'+str(valueTrim[2])+'s-'+str(valueTrim[3])+'s)'
 		print(trim_surname)
 
-
+	# exit()
 	## DIALOG to choose: Transpose dataframe?
 	if ask_trans:
 		import gui_trans
@@ -238,6 +238,7 @@ def main(**kwargs):
 			valueTrans = True	#default value if the dialog is closed prematurely
 	print("Transpose dataframe (rows x cols):", valueTrans)
 
+	# exit()
 	# DIALOG to choose: Scale values?
 	if ask_scale:
 		import gui_scale
@@ -246,6 +247,7 @@ def main(**kwargs):
 			scaleValues = True	#default value if the dialog is closed prematurely
 	print("Scale values between -100.0 <> 100.0:", scaleValues)
 
+	# exit()
 	# DIALOG to choose: Round values?
 	if ask_round:
 		import gui_round
@@ -254,11 +256,12 @@ def main(**kwargs):
 			roundValues = False	#default value if the dialog is closed prematurely
 	print("Round values to nearest integer:", roundValues)
 
+	# exit()
 	#Display the first 10 rows
 	show_10droppings = csv_table.head(10)
 	print("First 10 rows of the DataFrame:")
 	print(show_10droppings)
-	# quit()
+	# exit()
 
 	# find maximum value of each column without skipping NaN
 	# maxPerColumn = csv_table.max(skipna=False)
@@ -268,11 +271,14 @@ def main(**kwargs):
 	maxValue = maxPerColumn.max()
 	print("The maximum value in the dataframe is:", maxValue)
 
+	
 	# find minimum value of each column without skipping NaN
 	minPerColumn = csv_table.min(numeric_only=True, skipna=True)
 	minValue = minPerColumn.min()
 	print("The minimum value in the dataframe is:", minValue)
 
+	print(csv_table.head())
+	exit()
 	# CSV_TABLE --> PREP_TABLE
 	if scaleValues:
 		print("Scaling values...")
@@ -286,8 +292,9 @@ def main(**kwargs):
 		prep_table = csv_table
 		scale_surname = ''
 
-	#print("Printing prep_table:", prep_table)
 
+	#print("Printing prep_table:", prep_table)
+	exit()
 
 	# PREP_TABLE --> TRANSP_TABLE
 	if valueTrans:
