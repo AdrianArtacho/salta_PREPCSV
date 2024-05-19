@@ -29,6 +29,10 @@ def main(**kwargs):
     askgui_type_of_input = True
     askgui_sort_criterion = True
     askgui_pickedValues = True
+    output_folder= "newly_created"
+
+    print("output_folder", output_folder)
+    # exit()
     ##-----------------------
     print("KWARGS---(gui_sort)",kwargs)
     for key, value in kwargs.items():
@@ -55,6 +59,8 @@ def main(**kwargs):
                 pickedValues = value
         elif key == 'input_types':
             input_types = value
+        elif key == 'output_folder':
+            output_folder = value
 
     # input_types = ["MediaPipe", "pyAudioAnalysis", "VICON.csv", "SOMI-1"]
     
@@ -653,7 +659,7 @@ def main(**kwargs):
         pickedValues = total_features
     print("The number of picked features is", pickedValues)
     
-
+    print("output_folder", output_folder)
     # exit()
 
     ## Write joint order as .TXT
@@ -661,8 +667,10 @@ def main(**kwargs):
     filename_noext = os.path.splitext(filename_orig)
     # filename_sortOption = defining_word
     filename_sortOption = defining_char
-    filename_write = 'output/'+filename_noext[0]+filename_sortOption+str(pickedValues)+'.txt'
+    filename_write = 'output/'+output_folder+'/'+filename_noext[0]+filename_sortOption+str(pickedValues)+'.txt'
     print("filename", filename_write) # e.g. Benet.csv
+    # exit()
+
     file = open(filename_write,'w')
     file.writelines(line + '\n' for line in sorted_features_withvalues)
     file.writelines('>source '+type_of_input + '\n')

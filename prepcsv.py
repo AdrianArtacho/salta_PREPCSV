@@ -13,6 +13,9 @@ import sys
 import gui_sort
 import gui_trim
 import pyt.paths.parse_path as parse_path
+import pyt.paths.create_folder as create_folder
+import gui.gui_enterstring as gui_enterstring
+import pyt.paths.parse_path as parse_path
 
 
 
@@ -108,13 +111,31 @@ def main(**kwargs):
                    "SOMI-1",				#3
 				   "midistream"]			#4
 
+	#-----------------------
+	print(name_string)
+
+	str_parts = name_string.split('_')
+	print(str_parts)
+
+	new_folder_string = gui_enterstring.main("text_explanation", "text_enter", "text_window", 
+         font = ("Arial", 16), default_text=str_parts[0], 
+         verbose=False)
+
+	create_folder.main(new_folder_string, local_folder = 'output')
+	
+	print("new_folder_string", new_folder_string)
+	# exit()
+	#-----------------------
+
 	# sorting_args = {'input_file': browse_file, 'file_source': 'pyAudioAnalysis'} 
 	valueSort = gui_sort.main(input_file=browse_file,
 			   file_source=file_source,
 			   sort_criterion=sort_criterion,
 			   pickedValues=pickedValues,
-			   input_types=input_types)
+			   input_types=input_types,
+			   output_folder=new_folder_string)
 	
+	# exit()
 	print(valueSort)
 	# exit()
 	# valueSort = gui_sort.main(sorting_args)
@@ -352,9 +373,21 @@ def main(**kwargs):
 
 	#output_table = transp_table
 
+	# print(name_string)
+
+	# str_parts = name_string.split('_')
+	# print(str_parts)
+
+	# new_folder_string = gui_enterstring.main("text_explanation", "text_enter", "text_window", 
+    #      font = ("Arial", 16), default_text=str_parts[0], 
+    #      verbose=False)
+
+	# create_folder.main(new_folder_string, local_folder = 'output')
+	# exit()
+
 	# WRITING DATAFRAME ONTO FILE
 	output_filename = name_string+trim_surname+pick_surname+'_'+trans_surname+scale_surname+round_surname+'.csv'
-	output_table.to_csv('output/'+output_filename,index=False)
+	output_table.to_csv('output'+'/'+new_folder_string+'/'+output_filename,index=False)
 
 	print("Printing output_table:", output_table)
 

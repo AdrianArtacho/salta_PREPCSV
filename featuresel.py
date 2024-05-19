@@ -1,5 +1,5 @@
 """ featuresel.py
-    Script foe manual selection of the features
+    Script for manual selection of the features
     (as sorted previously by the main script)
 """
 
