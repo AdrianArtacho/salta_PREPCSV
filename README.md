@@ -37,7 +37,7 @@ python PREPCSV.py
 # preprocess.py used to work as well (backup)
 ```
 
-Choose source `.csv` file from the `/input` folder.
+Choose source `.csv` file from the `/INPUT` folder.
 
 ![choose-source](doc/images/prepc_choose-source.png)
 

@@ -8,7 +8,7 @@ import pyt.paths.create_folder as create_folder
 
 def main(input_csv,
          col_numbers = 15,
-         output_folder= 'input',
+         output_folder= 'INPUT',
          verbose=False):
     
     fname_only, fext_only, folder_name = parse_path.main(input_csv, folder=True)
@@ -90,6 +90,6 @@ def main(input_csv,
     return output_path1, output_path2
 
 if __name__ == "__main__":
-    input_csv = 'input/2023-05-28_20-22-29_midistream.csv'
+    input_csv = 'INPUT/2023-05-28_20-22-29_midistream.csv'
     main(input_csv,
          verbose=True)

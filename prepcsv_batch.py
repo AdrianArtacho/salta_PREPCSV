@@ -9,7 +9,7 @@ scan_through_feature_sets = True
 # feature_set_size = 5   ## where to start scanning, downwards...
 feature_set_size = 'all'
 
-parameters = {'browse_file': '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/output_benet.wav_st.csv',
+parameters = {'browse_file': '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/INPUT/output_benet.wav_st.csv',
         'scale_file': True,
         'round_file': True,
         'trim_file': False,

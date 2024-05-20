@@ -55,7 +55,7 @@ Thumbs.db
 wip/
 
 # Exclude large input files
-input/*
+INPUT/*
 output/*
 fused/*
 

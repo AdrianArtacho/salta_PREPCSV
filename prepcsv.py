@@ -25,7 +25,7 @@ def main(**kwargs):
 
 	##---------------------Defaults
 	browsing = True
-	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/output_benet.wav_st.csv'
+	browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/INPUT/output_benet.wav_st.csv'
 	ask_trim = True
 	valueTrim = 'noTrim'
 	ask_scale = True
@@ -77,7 +77,7 @@ def main(**kwargs):
 
 	## DIALOG to choose source file
 	if browsing:
-		browse_file = gui_choosefile.main(["Choose source (.csv) file", "input", ".csv"])
+		browse_file = gui_choosefile.main(["Choose source (.csv) file", "INPUT", ".csv"])
 		# browse_file = gui_choosefile.main(["Choose source (.csv) file", "/Users/artacho/Work/Dissertation/CODE/salta/prepcsv/input", ".csv"])
 
 	else:	## DUMMY input

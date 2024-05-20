@@ -39,7 +39,7 @@ def extract_time_from_json(json_file_path, verbose=False):
 
 
 def main(input_csv,
-         outout_folder= 'input',
+         outout_folder= 'INPUT',
          verbose=False):
     
     fname_only, fext_only = parse_path.main(input_csv)
@@ -50,7 +50,7 @@ def main(input_csv,
     df = pd.read_csv(input_csv)
 
     json_file_path = gui_browse.main(params_title='Select corresponding JSON file', 
-            params_initbrowser='input/',
+            params_initbrowser='INPUT/',
             params_extensions='.json',               # E.g. '.csv'
             size=(40,20),
             verbose=False)
@@ -112,6 +112,6 @@ def main(input_csv,
     return exchange_path
 
 if __name__ == "__main__":
-    input_csv = 'input/exp9f-E_CC-combined.csv'
+    input_csv = 'INPUT/exp9f-E_CC-combined.csv'
     main(input_csv,
          verbose=False)

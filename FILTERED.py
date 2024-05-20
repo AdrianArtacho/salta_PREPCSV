@@ -7,7 +7,7 @@ import pandas as pd
 import os
 
 import gui.gui_menu as gui_menu
-input_path_options = ['input', '../data/csv']
+input_path_options = ['INPUT', '../data/csv']
 where_to_look = gui_menu.main(input_path_options, 
                               "Where should we look for input files?", 
                               "Input path", 
@@ -84,4 +84,4 @@ df.columns =df.columns.str.replace('x1_rescaled', 'xZERO')
 
 
 print(df.columns)
-df.to_csv('input/'+hacked_filename, index=False)
+df.to_csv('INPUT/'+hacked_filename, index=False)
