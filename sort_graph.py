@@ -95,7 +95,7 @@ def main(*args):
     
     # Show Plot
     # plt.show()
-    filepath = 'output/'+args[2]+'.png'
+    filepath = 'OUTPUT/'+args[2]+'.png'
     plt.savefig(filepath)
     print("Graph saved as:", filepath)
     return

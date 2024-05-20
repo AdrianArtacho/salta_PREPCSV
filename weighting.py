@@ -27,7 +27,7 @@ bundle_size = 3
 
 # Choose file
 browse_file = gui_choosefile.main(["Press TAB", 
-                                    "output", 
+                                    "OUTPUT", 
                                     ".csv"])
 
 
@@ -40,7 +40,7 @@ csvfilesplits = csvfilesplitted[:-1]
 # print("csvfilesplits", csvfilesplits)
 csvfilename = '_'.join(csvfilesplits)
 # print("csvfilename", csvfilename)
-txtfilepath = 'output/'+csvfilename+'.txt'
+txtfilepath = 'OUTPUT/'+csvfilename+'.txt'
 print("txtfilepath", txtfilepath)
 
 
@@ -163,7 +163,7 @@ while i <= total_features:
 # quit()
 
 weighted_filename = csvfilestem+'_w.csv'
-csv_table.to_csv('output/'+weighted_filename,index=False)
+csv_table.to_csv('OUTPUT/'+weighted_filename,index=False)
 print("Weighted .csv file saved as:", weighted_filename)
 # print(weighted_average(df, 'Grades', 'NumCourses'))
 

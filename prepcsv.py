@@ -121,7 +121,7 @@ def main(**kwargs):
          font = ("Arial", 16), default_text=str_parts[0], 
          verbose=False)
 
-	create_folder.main(new_folder_string, local_folder = 'output')
+	create_folder.main(new_folder_string, local_folder = 'OUTPUT')
 	
 	print("new_folder_string", new_folder_string)
 	# exit()
@@ -247,7 +247,7 @@ def main(**kwargs):
 	# quit()
 
 	## DEBUG: show state of the data
-	# csv_table.to_csv('output/'+name_string+'_picked.csv')
+	# csv_table.to_csv('OUTPUT/'+name_string+'_picked.csv')
 
 	# exit()
 	## DIALOG to choose: trim sequence
@@ -382,12 +382,12 @@ def main(**kwargs):
     #      font = ("Arial", 16), default_text=str_parts[0], 
     #      verbose=False)
 
-	# create_folder.main(new_folder_string, local_folder = 'output')
+	# create_folder.main(new_folder_string, local_folder = 'OUTPUT')
 	# exit()
 
 	# WRITING DATAFRAME ONTO FILE
 	output_filename = name_string+trim_surname+pick_surname+'_'+trans_surname+scale_surname+round_surname+'.csv'
-	output_table.to_csv('output'+'/'+new_folder_string+'/'+output_filename,index=False)
+	output_table.to_csv('OUTPUT'+'/'+new_folder_string+'/'+output_filename,index=False)
 
 	print("Printing output_table:", output_table)
 

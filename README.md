@@ -69,7 +69,7 @@ Choose whether or not to round values to the closest integer (to save space):
 
 ![round-values](doc/images/prepc_round-values.png)
 
-The file will be savedin the `/output` folder with a name derived from the original file (e.g. `Damiansolo_piped.csv` name as follows:
+The file will be savedin the `/OUTPUT` folder with a name derived from the original file (e.g. `Damiansolo_piped.csv` name as follows:
 
 > `Original_file_name`+`E`+`33`+`_tsr`
 
