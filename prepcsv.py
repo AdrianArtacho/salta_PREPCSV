@@ -117,7 +117,7 @@ def main(**kwargs):
 	str_parts = name_string.split('_')
 	print(str_parts)
 
-	new_folder_string = gui_enterstring.main("text_explanation", "text_enter", "text_window", 
+	new_folder_string = gui_enterstring.main("Set the defining string to use as the name of the subfolder in OUTPUT/", "Project string:", "New folder name", 
          font = ("Arial", 16), default_text=str_parts[0], 
          verbose=False)
 
