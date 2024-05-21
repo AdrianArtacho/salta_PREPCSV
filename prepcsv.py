@@ -16,6 +16,7 @@ import pyt.paths.parse_path as parse_path
 import pyt.paths.create_folder as create_folder
 import gui.gui_enterstring as gui_enterstring
 import pyt.paths.parse_path as parse_path
+import INTERPOL
 
 
 
@@ -78,13 +79,19 @@ def main(**kwargs):
 	## DIALOG to choose source file
 	if browsing:
 		browse_file = gui_choosefile.main(["Choose source (.csv) file", "INPUT", ".csv"])
-		# browse_file = gui_choosefile.main(["Choose source (.csv) file", "/Users/artacho/Work/Dissertation/CODE/salta/prepcsv/input", ".csv"])
+		# exit()
 
 	else:	## DUMMY input
 		# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/benet.wav_st.csv'
 		# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/output_benet.wav_st.csv'
 		# browse_file = '/Users/artacho/Documents/pythonsandbox/SALTA/prepcsv/input/Benet.csv'
 		print("Automatically selected the following file", browse_file)
+
+	print(browse_file)
+
+	INTERPOL.main(browse_file)
+
+	# exit()
 
 	name_string, ext_string = parse_path.main(browse_file, verbose=True)
 	# exit()
@@ -117,6 +124,7 @@ def main(**kwargs):
 	str_parts = name_string.split('_')
 	print(str_parts)
 
+	# exit()
 	new_folder_string = gui_enterstring.main("Set the defining string to use as the name of the subfolder in OUTPUT/", "Project string:", "New folder name", 
          font = ("Arial", 16), default_text=str_parts[0], 
          verbose=False)
@@ -398,5 +406,4 @@ def main(**kwargs):
 
 
 if __name__ == '__main__':
-    # main(sys.argv)
 	main()
