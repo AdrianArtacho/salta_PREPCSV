@@ -18,7 +18,7 @@ def main(filepath=''):
     print("returned:", returned)
     print(returned["num_rows"])
 
-    popup_text = "The total number of rows is "+str(returned["num_rows"])+" while the maximum value is "+str(returned["max_value"])
+    popup_text = "The total number of rows is "+str(returned["num_rows"])+" while the maximum value is "+str(returned["max_value"])+". Following rows are empty:"+str(returned["empty_rows"])
     gui_popup.main(popup_text, window_title="File Analysis (+/-1 is OK)")
 
 if __name__ == "__main__":

@@ -91,7 +91,7 @@ def main(**kwargs):
 
 	INTERPOL.main(browse_file)
 
-	# exit()
+	exit()
 
 	name_string, ext_string = parse_path.main(browse_file, verbose=True)
 	# exit()
