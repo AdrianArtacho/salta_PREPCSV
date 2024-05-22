@@ -89,10 +89,14 @@ def main(**kwargs):
 
 	print(browse_file)
 
-	INTERPOL.main(browse_file)
+	interpol_result = INTERPOL.main(browse_file)
+	
+	if interpol_result != None:
+		
+		browse_file = interpol_result
 
-	exit()
-
+	print("path to file:", browse_file)
+	# exit()
 	name_string, ext_string = parse_path.main(browse_file, verbose=True)
 	# exit()
 

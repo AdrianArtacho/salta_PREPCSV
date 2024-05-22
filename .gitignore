@@ -56,8 +56,12 @@ wip/
 
 # Exclude large input files
 INPUT/*
-output/*
+!INPUT/.gitkeep
+OUTPUT/*
+!OUTPUT/.gitkeep
 fused/*
+interpol/*
+!interpol/.gitkeep
 
 # Leave out __pycache__
 __pycache__/*

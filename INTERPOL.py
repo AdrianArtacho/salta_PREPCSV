@@ -1,6 +1,8 @@
 import pyt.df.csv_tester as csv_tester
 import gui.gui_browse as gui_browse
 import gui.gui_popup as gui_popup
+import pyt.df.inspect_csv as inspect_csv
+import pyt.df.interpolate as interpolate
 
 def main(filepath=''):
 
@@ -13,6 +15,11 @@ def main(filepath=''):
     else:
         file_to_analyse = filepath
 
+
+    # inspection = inspect_csv.main(file_to_analyse, 96)
+    # print(inspection)
+    # exit()
+
     # filename = 'INPUT/exp7b_interpol.csv'  # Replace 'example.csv' with your CSV file's path
     returned = csv_tester.main(file_to_analyse)
     print("returned:", returned)
@@ -21,5 +28,14 @@ def main(filepath=''):
     popup_text = "The total number of rows is "+str(returned["num_rows"])+" while the maximum value is "+str(returned["max_value"])+". Following rows are empty:"+str(returned["empty_rows"])
     gui_popup.main(popup_text, window_title="File Analysis (+/-1 is OK)")
 
+    if returned["empty_rows"] == []:
+        print("No need to interpolate.")
+        return None
+    else:
+        path_to_interpolated_file = interpolate.main(file_to_analyse, returned["empty_rows"], local_path='interpol/')
+        print(path_to_interpolated_file)
+        return path_to_interpolated_file
+
+
 if __name__ == "__main__":
-    main()
+    main(filepath='INPUT/exp8a.csv')
