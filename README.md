@@ -30,7 +30,7 @@ If the column names are malformed, run this little script to name them as needed
 python FILTERED.py
 ```
 
-Then, you are ready to run the main script `prepcsv.py`
+Then, you are ready to run the main script `PREPCSV.py`
 
 ```python
 python PREPCSV.py
