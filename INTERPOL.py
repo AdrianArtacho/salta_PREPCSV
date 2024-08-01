@@ -3,6 +3,7 @@ import gui.gui_browse as gui_browse
 import gui.gui_popup as gui_popup
 import pyt.df.inspect_csv as inspect_csv
 import pyt.df.interpolate as interpolate
+import pyt.df.addfirstcolumn as addfirstcolumn
 
 def main(filepath=''):
 
@@ -19,11 +20,21 @@ def main(filepath=''):
     # inspection = inspect_csv.main(file_to_analyse, 96)
     # print(inspection)
     # exit()
+    print("file_to_analyse:", file_to_analyse)
+    # exit()
 
     # filename = 'INPUT/exp7b_interpol.csv'  # Replace 'example.csv' with your CSV file's path
     returned = csv_tester.main(file_to_analyse)
     print("returned:", returned)
+    #############
+    if returned == None:
+        print("returned is None")
+        new_file_path, new_filename = addfirstcolumn.main(file_to_analyse)
+        print(new_file_path, new_filename)
+        returned = csv_tester.main(new_file_path)
+    #############
     print(returned["num_rows"])
+    # exit()
 
     popup_text = "The total number of rows is "+str(returned["num_rows"])+" while the maximum value is "+str(returned["max_value"])+". Following rows are empty:"+str(returned["empty_rows"])
     gui_popup.main(popup_text, window_title="File Analysis (+/-1 is OK)")

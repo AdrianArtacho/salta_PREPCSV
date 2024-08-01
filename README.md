@@ -144,12 +144,20 @@ Follow the exception lines...
 
 Let's compare working mediapipe files, with the one that we're struggling with:
 
-> 
+#### New issue
+
+```python
+print(returned["num_rows"])
+TypeError: 'NoneType' object is not subscriptable
+```
+
+basically, `pyt.df.csv_tester.py` is not returning a "num_rows" list.
+
 
 ---
 
 ## To-Do
 
-- For the PyAudioAnalysis features, the text file accompanyibg the csv output, has a different neme (!) like one less number!
+- For the PyAudioAnalysis features, the text file accompanyibg the csv output, has a different name (!) like one less number!
 
 - 
