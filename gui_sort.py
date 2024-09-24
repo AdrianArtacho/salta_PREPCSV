@@ -8,7 +8,7 @@ from numpy import diff
 from math import e
 import pandas as pd
 import sys
-from easygui import *
+# from easygui import *
 import os
 import statistics as stats
 from sklearn.utils import shuffle

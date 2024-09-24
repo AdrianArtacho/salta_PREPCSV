@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-from easygui import *
+# from easygui import *
 import gui.gui_button_t as gui_button
 import sys
 
