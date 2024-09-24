@@ -1,11 +1,25 @@
 #!/usr/bin/env python
 from easygui import *
 import sys
+import gui.gui_button_t as gui_button
 
 def main(framerate):
     print("framerate is", framerate, "fps.")
     buttons = ["Trim sequence", "DO NOT TRIM"]
-    ValueBool = boolbox("Would you like trim the seconds at the beginning and the end of the sequence?", "Trim", buttons)
+    title = "Trim"
+    dialog_text="Would you like to trim the seconds at the beginning and the end of the sequence?"
+    # ValueBool = boolbox(dialog_text, title, buttons)
+    # print(ValueBool)
+    # exit()
+    button_answer = gui_button.main(buttons, default_option=1, 
+         dialog_text=dialog_text, title=title, verbose=False)
+    
+    if button_answer == buttons[0]:
+        ValueBool = True
+    elif button_answer == buttons[1]:
+        ValueBool = False
+
+
     # return Value
 
     if ValueBool:

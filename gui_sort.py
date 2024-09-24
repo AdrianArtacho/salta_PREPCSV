@@ -15,6 +15,8 @@ from sklearn.utils import shuffle
 from random import seed
 from random import random
 import parse_imu
+import gui.gui_button_t as gui_button
+import gui.gui_enterstring_t as gui_enterstring
 
 def pandas_entropy(column, base=None):
     """Measures the Entropy of a whole dataseries 
@@ -65,7 +67,13 @@ def main(**kwargs):
     # input_types = ["MediaPipe", "pyAudioAnalysis", "VICON.csv", "SOMI-1"]
     
     if askgui_type_of_input:
-        type_of_input = choicebox("What is the source of the input data?", "Input type", input_types)
+        title = "Input type"
+        dialog_text = "What is the source of the input data?"
+        # type_of_input = choicebox(dialog_text, title, input_types)
+        default_option = 0  # Index of the default option
+        type_of_input = gui_button.main(input_types, 
+                                        default_option=default_option,
+                                        title=title)
     
     print("type_of_input", type_of_input)
 
@@ -122,9 +130,15 @@ def main(**kwargs):
                     "Random"]
 
     if askgui_sort_criterion:
-        sort_output = choicebox("Choose how to sort the features", 
-                                "Sort Features", 
-                                sort_choices)
+        dialog_text="Choose how to sort the features"
+        title="Sort Features"
+        # sort_output = choicebox(dialog_text, title, sort_choices)
+        default_option = 3  # Index of the default option
+        sort_output = gui_button.main(sort_choices, 
+                                      default_option=default_option,
+                                      dialog_text=dialog_text,
+                                      title=title)
+        
         
     # print("sort_output: ",sort_output)
     defining_word = (sort_output.split())[-1] ## e.g. 'Entropy'
@@ -174,9 +188,15 @@ def main(**kwargs):
                 stats_z = sum(diff(z_coor)/dx)
 
             elif sort_output == sort_choices[3]:
-                stats_x = stats.stdev(diff(x_coor))/abs(stats.mean(diff(x_coor)))
-                stats_y = stats.stdev(diff(y_coor))/abs(stats.mean(diff(y_coor)))
-                stats_z = stats.stdev(diff(z_coor))/abs(stats.mean(diff(z_coor)))
+                diff_values_x = diff(x_coor)
+                # stats_x = stats.stdev(diff_values_x.tolist())/abs(stats.mean(diff_values_x.tolist()))
+                stats_x = np.std(diff_values_x) / abs(np.mean(diff_values_x))
+                diff_values_y = diff(y_coor)
+                # stats_y = stats.stdev(diff(y_coor))/abs(stats.mean(diff(y_coor)))
+                stats_y = np.std(diff_values_y) / abs(np.mean(diff_values_y))
+                diff_values_z = diff(z_coor)
+                # stats_z = stats.stdev(diff(z_coor))/abs(stats.mean(diff(z_coor)))
+                stats_z = np.std(diff_values_z) / abs(np.mean(diff_values_z))
             
             elif sort_output == sort_choices[4]: ## Random
                 dx = 0.5
@@ -649,9 +669,12 @@ def main(**kwargs):
     # print("BACK to main thread...")
 
     if askgui_pickedValues:
+        title = "Pick features"
         text = ("The most expressive features are"+str(sorted_features)
                 +". Pick the number of features (sorted by expressiveness) you want to include in the data:")
-        pickedValues = enterbox(text, "Pick features", total_features)
+        # pickedValues = enterbox(text, title, total_features)
+        pickedValues = gui_enterstring.main(text, "text_enter", title,
+                                            default_text='33')
 
     # exit()
 

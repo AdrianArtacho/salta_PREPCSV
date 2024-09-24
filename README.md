@@ -10,7 +10,10 @@ This module takes in different inut formats (see below) as `.csv` files, and yie
 
 Create [virtual environment](../../../../+workflow/+Coding.md) and install requirements:
 
-```shell
+```bash
+python3 -m venv ./.venv
+source .venv/bin/activate
+
 pip install -r requirements.txt
 ```
 

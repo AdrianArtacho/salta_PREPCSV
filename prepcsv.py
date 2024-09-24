@@ -8,13 +8,13 @@
 import os
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
-import gui.gui_choosefile as gui_choosefile
+import gui.gui_browse_t as gui_choosefile
 import sys
 import gui_sort
 import gui_trim
 import pyt.paths.parse_path as parse_path
 import pyt.paths.create_folder as create_folder
-import gui.gui_enterstring as gui_enterstring
+import gui.gui_enterstring_t as gui_enterstring
 import pyt.paths.parse_path as parse_path
 import INTERPOL
 
