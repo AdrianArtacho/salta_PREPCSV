@@ -674,7 +674,7 @@ def main(**kwargs):
                 +". Pick the number of features (sorted by expressiveness) you want to include in the data:")
         # pickedValues = enterbox(text, title, total_features)
         pickedValues = gui_enterstring.main(text, "text_enter", title,
-                                            default_text='33')
+                                            default_text=str(len(sorted_features)))
 
     # exit()
 
