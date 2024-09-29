@@ -29,13 +29,13 @@ source .venv/bin/activate
 
 If the column names are malformed, run this little script to name them as needed:
 
-```python
+```bash
 python FILTERED.py
 ```
 
 Then, you are ready to run the main script `PREPCSV.py`
 
-```python
+```bash
 python PREPCSV.py
 # preprocess.py used to work as well (backup)
 ```
@@ -96,7 +96,7 @@ The letters after that are tags for the different processes:
 
 Run the wrapper file:
 
-```python
+```bash
 python prepcsv_batch.py
 ```
 
@@ -128,7 +128,7 @@ I found the solution [here](https://www.roelpeters.be/solved-dtypewarning-column
 
 Nely (2023) encountered issue:
 
-```python
+```bash
 raise KeyError(key) from err
 KeyError: 'x0'
 ```
@@ -149,7 +149,7 @@ Let's compare working mediapipe files, with the one that we're struggling with:
 
 #### New issue
 
-```python
+```bash
 print(returned["num_rows"])
 TypeError: 'NoneType' object is not subscriptable
 ```
