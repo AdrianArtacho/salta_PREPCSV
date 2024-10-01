@@ -121,6 +121,14 @@ def main(**kwargs):
                 # remove linebreak (last character) from a current name, in each line
                 x = line[:-1]
                 joint_names.append(x)
+    
+    elif type_of_input == input_types[5]:   # Light...
+
+        with open(r'list-lightinfo.txt', 'r') as fp:
+            for line in fp:
+                # remove linebreak (last character) from a current name, in each line
+                x = line[:-1]
+                joint_names.append(x)
 
     # CHOOSE HOW TO PICK THE FEATURES
     sort_choices = ["leave it Unsorted", 
@@ -667,6 +675,112 @@ def main(**kwargs):
         sorted_features_withvalues = sorted_results["JOINT+COMBI"].values.tolist()
 
     # print("BACK to main thread...")
+
+    elif type_of_input == input_types[5]: # LIGHT
+        print("Light features")
+        # exit()
+
+        csv_table=pd.read_table(input_file, header=0, sep=',')
+        print(csv_table.head())
+        # exit()
+
+        total_shape = csv_table.shape
+        total_features = total_shape[1] - 2     # Exclude the index column at the beginning, and the 'time' column in the end
+        total_frames = total_shape[0]
+        print("Total LIGHT features are", total_features)
+        print("Total number of frames is", total_frames)
+        grouping = 1    ## This will be written into the .TXT file                
+        # total_features = int(total_shape[1]/grouping)
+        # print("total_features:", total_features)
+        indep_features = round(total_features/1)
+        print("indep_features", indep_features)
+        # exit()
+
+        csv_table.head(3)
+        # print(csv_table.iloc[0])
+        print("---------------")
+        print(csv_table.iloc[:1])
+        
+        headers_list = csv_table.columns.values.tolist()
+
+        print("len of headers list", len(headers_list))
+        # exit()
+
+        ## Statistical analysis on every LIGHT feature
+        feature_id = 1  # where to start
+        print("while", feature_id, "is < than", total_features)
+        # exit()
+
+        print("number of LIGHT FEATURES", total_features)
+        print(total_features)
+        # exit()
+        print("SORT _ OUTPUT !!", sort_output)
+        tmp = []        # initialize list
+        print("total_features:", total_features)
+        exit()
+        while (feature_id < total_features):
+            # print(feature_id, headers_list[feature_id])
+
+            feature_col = csv_table[headers_list[feature_id]]
+            if sort_output == sort_choices[0]: ## !!! COPIED FROM sort_choices[2] ## Leave unsorted
+                dx = 0.5
+                stats_v = sum(diff(feature_col)/dx)
+
+            elif sort_output == sort_choices[1]: ## Entropy
+                stats_v = pandas_entropy(feature_col)
+
+            elif sort_output == sort_choices[2]: ## Slope, Standard deviation
+                dx = 0.5
+                stats_v = sum(diff(feature_col)/dx)
+
+            elif sort_output == sort_choices[3]: ## Sort by Smoothness
+                stats_v = stats.stdev(diff(feature_col))/abs(stats.mean(diff(feature_col)))
+
+            elif sort_output == sort_choices[4]: ## Random
+                stats_v = random()
+
+            # print(feature_id, headers_list[feature_id], stats_v, joint_names[feature_id])
+            print(feature_id, headers_list[feature_id], stats_v)
+
+            print("feature_id:", feature_id)
+            print("len light_names:", len(joint_names))
+            # exit()
+            stats_combined = stats_v
+            joint = joint_names[feature_id]
+
+            print("feature:", joint, type(joint))
+            print("stats_combined:", stats_combined, type(stats_combined))
+
+            # new_row = {'COMBI':stats_combined, 'id':int(feature_id), 'JOINT':joint}
+            tmp.append({'COMBI':stats_combined, 
+                        'id':int(feature_id), 
+                        'JOINT':joint,
+                        'JOINT+COMBI':joint+' '+str(stats_combined)})
+            # results = results.append(new_row, ignore_index=True)
+
+            feature_id = feature_id + 1
+        
+        # exit()
+        results = pd.concat([results, pd.DataFrame(tmp)], axis=0, ignore_index=True)      # concatenate after loop
+        
+        print(results.head())
+
+        # print(joint_names)
+        # print(len(joint_names))
+        # exit()
+
+        if sort_output == sort_choices[4]: ## Random
+            print("random!")
+            sorted_results = shuffle(results)
+        else:
+            sorted_results = results.sort_values('COMBI', ascending=False)
+        
+        print(sorted_results.head())
+        # exit()
+
+        col_list = sorted_results["id"].values.tolist()
+        sorted_features = sorted_results["JOINT"].values.tolist()
+        sorted_features_withvalues = sorted_results["JOINT+COMBI"].values.tolist()
 
     if askgui_pickedValues:
         title = "Pick features"

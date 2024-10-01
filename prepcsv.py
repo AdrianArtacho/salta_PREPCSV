@@ -120,7 +120,8 @@ def main(**kwargs):
                    "pyAudioAnalysis", 		#1
                    "VICON.csv",				#2
                    "SOMI-1",				#3
-				   "midistream"]			#4
+				   "midistream",			#4
+				   "lightinfo"]				#5
 
 	#-----------------------
 	print(name_string)
@@ -244,6 +245,11 @@ def main(**kwargs):
 		print(input_types[4])
 		for i in picked_cols:
 			col_names.append(headers_list[i])
+	elif type_of_input == input_types[5]:
+		print(input_types[5])
+		for i in picked_cols:
+			col_names.append(headers_list[i])
+
 
 	print(col_names)
 	# exit()
