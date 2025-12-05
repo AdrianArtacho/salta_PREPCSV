@@ -1,8 +1,8 @@
 # Pre-Process CSV
 
-The MATLAB implementation requires a 'dataframe' with values between -100 and 100 (scaled), with columns representing the frames (transposed). It might also be beneficial to round values to the closer integer to save memory (the latter might need deep reworkings of the Matlab code to effectively save disk space).
+The MOTSEG module requires a `dataframe` with values between -100 and 100 (scaled), with columns representing the frames (transposed). It might also be beneficial to round values to the closer integer to save memory (the latter might need deep reworkings of the Matlab code to effectively save disk space).
 
-This module takes in different inut formats (see below) as `.csv` files, and yields a preprocessed .csv fil that TMM can make sense of.
+This module takes in different inut formats (see below) as `.csv` files, and yields a preprocessed .csv fil that `MOTSEG` can make sense of.
 
 ---
 
@@ -42,35 +42,35 @@ python PREPCSV.py
 
 Choose source `.csv` file from the `/INPUT` folder.
 
-![choose-source](doc/images/prepc_choose-source.png)
+![choose-source](img/prepc_choose-source.png)
 
 Select the input type:
 
-![input-type](doc/images/prepc_input-type.png)
+![input-type](img/prepc_input-type.png)
 
 Select how to sort the features:
 
-![sort-features](doc/images/prepc_sort-features.png)
+![sort-features](img/prepc_sort-features.png)
 
 Pick number of features to be extracted...
 
-![pick-features](doc/images/prepc_pick-features.png)
+![pick-features](img/prepc_pick-features.png)
 
 Choose whether to trim the seconds at the beginning or the end of the sequence:
 
-![trim](doc/images/prepc_trim.png)
+![trim](img/prepc_trim.png)
 
 Choose whether to transpose Rows and Columns (necessary for the TMM method):
 
-![transpose](doc/images/prepc_transpose.png)
+![transpose](img/prepc_transpose.png)
 
 Choose whether to scale the values in the dataframe...
 
-![scale](doc/images/prepc_scale.png)
+![scale](img/prepc_scale.png)
 
 Choose whether or not to round values to the closest integer (to save space):
 
-![round-values](doc/images/prepc_round-values.png)
+![round-values](img/prepc_round-values.png)
 
 The file will be savedin the `/OUTPUT` folder with a name derived from the original file (e.g. `Damiansolo_piped.csv` name as follows:
 
@@ -155,7 +155,6 @@ TypeError: 'NoneType' object is not subscriptable
 ```
 
 basically, `pyt.df.csv_tester.py` is not returning a "num_rows" list.
-
 
 ---
 
